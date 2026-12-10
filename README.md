@@ -1,7 +1,5 @@
 # PulsePoint ⚡
 
-![PulsePoint Banner](banner.png)
-
 **A self-verifying Grok Bot skill & plugin registry with automated health checks and LLM-ready manifests.**
 
 PulsePoint curates, validates, and indexes production-ready Grok Bot skills, MCP servers, and workflow plugins into structured, machine-readable formats (`catalog.csv`, `plugins.json`, and `llms.txt`)—backed by automated Node.js pipelines that continuously verify link liveness and repository health.
