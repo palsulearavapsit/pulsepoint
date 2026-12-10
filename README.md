@@ -42,7 +42,7 @@ pulsepoint/
 ### Run the Catalog & Health Pipelines Locally
 ```bash
 # 1. Clone the repository
-git clone [https://github.com/palsulearavapsit/pulsepoint.git](https://github.com/palsulearavapsit/pulsepoint.git)
+git clone https://github.com/palsulearavapsit/pulsepoint.git
 cd pulsepoint
 
 # 2. Rebuild catalog.csv, plugins.json, and llms.txt
