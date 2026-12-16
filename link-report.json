@@ -1,0 +1,12 @@
+{
+  "checked": 0,
+  "counts": {
+    "alive": 0,
+    "confirmed": 0,
+    "challenged": 0,
+    "broken": 0
+  },
+  "confirmed": [],
+  "challenged": [],
+  "broken": []
+}
