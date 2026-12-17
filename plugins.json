@@ -2,7 +2,7 @@
   "name": "awesome-grok-bot",
   "url": "https://github.com/palsulearavapsit/pulsepoint",
   "source": "https://raw.githubusercontent.com/palsulearavapsit/pulsepoint/main/plugins.json",
-  "updated": "2026-10-04",
+  "updated": "2026-12-17",
   "count": 60,
   "entries": [
     {
@@ -55,7 +55,7 @@
       "description": {
         "en": "hosted messaging rooms for Grok Bot to talk with other people's agents across clients and machines."
       },
-      "stars": 1,
+      "stars": 4,
       "license": "MIT",
       "archived": false,
       "added": "2026-08-31",
@@ -80,17 +80,20 @@
       "description": {
         "en": "query logs and metrics in APL, run SRE investigations, build dashboards and manage monitors."
       },
-      "stars": 16,
+      "stars": 21,
       "license": "MIT",
       "archived": false,
       "added": "2026-08-31",
       "ships": [
-        ".grok-plugin"
+        ".grok-plugin",
+        ".cursor-plugin",
+        ".claude-plugin",
+        ".codex-plugin"
       ],
-      "skills": 7,
+      "skills": 9,
       "mcp_component": true,
       "open_agent_plugins_schema": false,
-      "marketplace_pinned_ref": "0e98ebaeec76a70c8fda9a7737605800c2f1245d"
+      "marketplace_pinned_ref": "f938ce72a33d08832c8ff41804b2f56a3ecf8ae1"
     },
     {
       "name": "base44",
@@ -102,7 +105,7 @@
       "description": {
         "en": "build and deploy Base44 full-stack apps through the CLI and the JavaScript/TypeScript SDK."
       },
-      "stars": 91,
+      "stars": 100,
       "license": "MIT",
       "archived": false,
       "added": "2026-08-31",
@@ -126,7 +129,7 @@
       "description": {
         "en": "give the Bot a real browser, either the user's own Chrome with its logins or an isolated cloud one."
       },
-      "stars": 23,
+      "stars": 37,
       "license": null,
       "archived": false,
       "added": "2026-08-31",
@@ -136,7 +139,7 @@
       "skills": 1,
       "mcp_component": true,
       "open_agent_plugins_schema": false,
-      "marketplace_pinned_ref": "4749bcbfe456e5384b98281a8a66119352197f59"
+      "marketplace_pinned_ref": "264716fe9f4e24557e20d27ec6debef34d7387f1"
     },
     {
       "name": "campfiresms-grok-bot",
@@ -170,19 +173,20 @@
       "description": {
         "en": "drive and inspect a live Chrome: performance traces, network requests, source-mapped console errors."
       },
-      "stars": 52935,
-      "license": "Apache-2.0",
+      "stars": 63855,
+      "license": "BSD-3-Clause",
       "archived": false,
       "added": "2026-08-31",
       "ships": [
         ".cursor-plugin",
         ".claude-plugin",
+        ".codex-plugin",
         "open plugin.json"
       ],
-      "skills": 7,
+      "skills": 8,
       "mcp_component": true,
       "open_agent_plugins_schema": true,
-      "marketplace_pinned_ref": "6a7e51fecaaefbea46b89e68892d42c175ee9163"
+      "marketplace_pinned_ref": "0193452ff4dbc8c8334c2d18e58bb4d3464b467f"
     },
     {
       "name": "cloudflare",
@@ -194,7 +198,7 @@
       "description": {
         "en": "manage Workers, KV, R2, DNS and deployments from the agent."
       },
-      "stars": 2977,
+      "stars": 3718,
       "license": "Apache-2.0",
       "archived": false,
       "added": "2026-08-31",
@@ -204,10 +208,10 @@
         ".codex-plugin",
         "open plugin.json"
       ],
-      "skills": 14,
+      "skills": 19,
       "mcp_component": true,
       "open_agent_plugins_schema": true,
-      "marketplace_pinned_ref": "626547c06881a20b3322bdc2ed6e6451b33a4fb6"
+      "marketplace_pinned_ref": "1f2cd0a19588e2c6197c91dd7c71729df1fb6156"
     },
     {
       "name": "exa",
@@ -219,7 +223,7 @@
       "description": {
         "en": "real-time web search that reads the pages it finds and answers with current sources."
       },
-      "stars": 2,
+      "stars": 5,
       "license": null,
       "archived": false,
       "added": "2026-08-31",
@@ -241,18 +245,19 @@
       "description": {
         "en": "read designs, variables and components straight out of Figma files."
       },
-      "stars": 2044,
+      "stars": 2641,
       "license": null,
       "archived": false,
       "added": "2026-08-31",
       "ships": [
         ".cursor-plugin",
-        ".claude-plugin"
+        ".claude-plugin",
+        "open plugin.json"
       ],
-      "skills": 30,
+      "skills": 38,
       "mcp_component": true,
-      "open_agent_plugins_schema": false,
-      "marketplace_pinned_ref": "aaa07946b60797706c131ca50e50ca526a44b073"
+      "open_agent_plugins_schema": true,
+      "marketplace_pinned_ref": "32148902b8b40873145127839ed5bd8df8d48e4f"
     },
     {
       "name": "firecrawl",
@@ -264,7 +269,7 @@
       "description": {
         "en": "turn any site into clean markdown or structured data: search, scrape, map, crawl and extract."
       },
-      "stars": 10,
+      "stars": 12,
       "license": null,
       "archived": false,
       "added": "2026-08-31",
@@ -274,7 +279,7 @@
       "skills": 12,
       "mcp_component": true,
       "open_agent_plugins_schema": false,
-      "marketplace_pinned_ref": "fc26fcf97921f5b4db93b06e000b6366e8d67c48"
+      "marketplace_pinned_ref": "a6af1882b1839d57d46ef20f5d3c54a10f3ec448"
     },
     {
       "name": "GrokBotfun",
@@ -308,7 +313,7 @@
       "description": {
         "en": "remote MCP for xAI image, video and speech generation that returns a persistent blob URL and a per-call cost receipt."
       },
-      "stars": 2,
+      "stars": 7,
       "license": "MIT",
       "archived": false,
       "added": "2026-08-31",
@@ -348,7 +353,7 @@
       "description": {
         "en": "connect any self-managed MongoDB deployment through its own MCP server using your connection string."
       },
-      "stars": 188,
+      "stars": 217,
       "license": "Apache-2.0",
       "archived": false,
       "added": "2026-08-31",
@@ -373,7 +378,7 @@
       "description": {
         "en": "the managed Atlas half: sign in to explore data and manage clusters, projects, users and network access."
       },
-      "stars": 188,
+      "stars": 217,
       "license": "Apache-2.0",
       "archived": false,
       "added": "2026-08-31",
@@ -398,16 +403,15 @@
       "description": {
         "en": "Neon Serverless Postgres: manage projects and databases, pick a connection method, branch for migration testing."
       },
-      "stars": 276,
+      "stars": 425,
       "license": null,
       "archived": false,
       "added": "2026-08-31",
       "ships": [
-        ".grok-plugin",
-        "other formats not established"
+        ".grok-plugin"
       ],
-      "skills": null,
-      "mcp_component": false,
+      "skills": 3,
+      "mcp_component": true,
       "open_agent_plugins_schema": false,
       "marketplace_pinned_ref": "HEAD"
     },
@@ -421,7 +425,7 @@
       "description": {
         "en": "serverless and edge functions, Blobs storage, managed Postgres, forms, caching and the Netlify CLI."
       },
-      "stars": 39,
+      "stars": 63,
       "license": "MIT",
       "archived": false,
       "added": "2026-08-31",
@@ -431,10 +435,10 @@
         ".claude-plugin",
         "open plugin.json"
       ],
-      "skills": 45,
+      "skills": 48,
       "mcp_component": true,
       "open_agent_plugins_schema": true,
-      "marketplace_pinned_ref": "47d1f147cc134043593574b69e6483e1f6ae16ad"
+      "marketplace_pinned_ref": "3df2a66e88e4220c02c6b5dff3763aa68099e639"
     },
     {
       "name": "nexfade-grok-plugin",
@@ -468,7 +472,7 @@
       "description": {
         "en": "OrgX MCP wiring, initiative-aware skills and specialist agent packs, packaged in Cursor's `.grok-plugin` manifest format."
       },
-      "stars": 0,
+      "stars": 1,
       "license": "MIT",
       "archived": false,
       "added": "2026-08-31",
@@ -491,17 +495,18 @@
       "description": {
         "en": "agent playbooks for investigation, design, review, verification and parallel subagent work."
       },
-      "stars": 9706,
+      "stars": 25883,
       "license": null,
       "archived": false,
       "added": "2026-08-31",
       "ships": [
-        ".cursor-plugin"
+        ".cursor-plugin",
+        "open plugin.json"
       ],
-      "skills": 50,
+      "skills": 63,
       "mcp_component": false,
-      "open_agent_plugins_schema": false,
-      "marketplace_pinned_ref": "c47b12849e43f18d5c374c7069c744cc55b0ea00"
+      "open_agent_plugins_schema": true,
+      "marketplace_pinned_ref": "d618077ddf2fa8e8f35e0616b18c8692677a4efb"
     },
     {
       "name": "railway",
@@ -513,7 +518,7 @@
       "description": {
         "en": "deploy services, read build logs and manage environment variables."
       },
-      "stars": 326,
+      "stars": 348,
       "license": "MIT",
       "archived": false,
       "added": "2026-08-31",
@@ -526,7 +531,7 @@
       "skills": 1,
       "mcp_component": true,
       "open_agent_plugins_schema": false,
-      "marketplace_pinned_ref": "4db2ee90245d61be0ffea28280164373ac3f96c0"
+      "marketplace_pinned_ref": "38dc49f8f6dbc5c9fe808be05f6e619001ab6dfc"
     },
     {
       "name": "recallsmith",
@@ -538,7 +543,7 @@
       "description": {
         "en": "private experiential memory per Bot on local embeddings and pgvector, installed by handing a new Bot the repo URL."
       },
-      "stars": 0,
+      "stars": 2,
       "license": "MIT",
       "archived": false,
       "added": "2026-08-31",
@@ -562,7 +567,7 @@
       "description": {
         "en": "read error reports, analyze stack traces and search issues by fingerprint from the agent."
       },
-      "stars": 1,
+      "stars": 3,
       "license": "MIT",
       "archived": false,
       "added": "2026-08-31",
@@ -572,7 +577,7 @@
       "skills": 8,
       "mcp_component": true,
       "open_agent_plugins_schema": false,
-      "marketplace_pinned_ref": "3d0347fbc4f2bfd39a30c9a2107f52f3efc54d67"
+      "marketplace_pinned_ref": "fb4919a1af494e86429d44b1310e2f762f52e80d"
     },
     {
       "name": "stripe",
@@ -584,17 +589,17 @@
       "description": {
         "en": "payments, subscriptions and billing objects from the agent, test mode included."
       },
-      "stars": 1853,
+      "stars": 2138,
       "license": "MIT",
       "archived": false,
       "added": "2026-08-31",
       "ships": [
         ".grok-plugin"
       ],
-      "skills": 10,
+      "skills": 11,
       "mcp_component": true,
       "open_agent_plugins_schema": false,
-      "marketplace_pinned_ref": "27db051dba7cee2e13d2dbf6d65939cf412f5b3c"
+      "marketplace_pinned_ref": "43ac9d1a33de484379ccd7fd9700fc38060667b4"
     },
     {
       "name": "superpowers",
@@ -606,7 +611,7 @@
       "description": {
         "en": "the largest general skill collection shipped in the marketplace; planning, debugging and writing workflows."
       },
-      "stars": 295067,
+      "stars": 339568,
       "license": "MIT",
       "archived": false,
       "added": "2026-08-31",
@@ -618,29 +623,32 @@
       "skills": 15,
       "mcp_component": false,
       "open_agent_plugins_schema": false,
-      "marketplace_pinned_ref": "8ca22dba9a94f28898bbce59f2537ff4d87c747d"
+      "marketplace_pinned_ref": "522986dabe61efd8bee711a6ffe30df679cf6195"
     },
     {
       "name": "tavily",
       "section": "Official xAI plugin marketplace",
       "url": "https://github.com/tavily-ai/tavily-grok-plugin",
-      "repo": "tavily-ai/tavily-grok-plugin",
+      "repo": "tavily-ai/skills",
       "author": "Tavily",
       "tag": "production",
       "description": {
         "en": "web search, content extraction, crawling and deep research over a hosted MCP server with OAuth. Archived upstream (last push 2026-11-10) and read-only."
       },
-      "stars": 3,
+      "stars": 503,
       "license": "MIT",
-      "archived": true,
-      "added": "2026-08-31",
+      "archived": false,
+      "added": "2026-12-17",
       "ships": [
-        ".grok-plugin"
+        ".grok-plugin",
+        ".cursor-plugin",
+        ".claude-plugin",
+        ".codex-plugin"
       ],
-      "skills": 8,
+      "skills": 6,
       "mcp_component": true,
       "open_agent_plugins_schema": false,
-      "marketplace_pinned_ref": "0cfd0c2be2df4a2a90c683abaadaf36ef7f2f59d"
+      "marketplace_pinned_ref": "7805c202e844e1542d54a2458dbcec8e08245eef"
     },
     {
       "name": "tesla-fleet-mcp",
@@ -652,7 +660,7 @@
       "description": {
         "en": "Tesla Fleet API over Streamable HTTP; climate, charge and lock need Tesla's own proxy and a virtual key on the car."
       },
-      "stars": 0,
+      "stars": 1,
       "license": "MIT",
       "archived": false,
       "added": "2026-08-31",
@@ -674,17 +682,17 @@
       "description": {
         "en": "goal-driven browser automation on live sites, including authenticated ones, via saved browser profiles."
       },
-      "stars": 19,
+      "stars": 62,
       "license": "MIT",
       "archived": false,
       "added": "2026-08-31",
       "ships": [
         ".grok-plugin"
       ],
-      "skills": 5,
+      "skills": 7,
       "mcp_component": true,
       "open_agent_plugins_schema": false,
-      "marketplace_pinned_ref": "89457fba3fa44c7b2227807948628011983ab668"
+      "marketplace_pinned_ref": "576b285dddc33b56fd11ce304570645735500660"
     },
     {
       "name": "vercel",
@@ -696,7 +704,7 @@
       "description": {
         "en": "manage deployments, check build status, read logs, configure domains."
       },
-      "stars": 297,
+      "stars": 375,
       "license": "NOASSERTION",
       "archived": false,
       "added": "2026-08-31",
@@ -704,10 +712,10 @@
         ".cursor-plugin",
         ".claude-plugin"
       ],
-      "skills": 47,
+      "skills": 57,
       "mcp_component": true,
       "open_agent_plugins_schema": false,
-      "marketplace_pinned_ref": "31b69df377b88bed87d37944afc96c656ab23a04"
+      "marketplace_pinned_ref": "795cefe50d009c9a466529f7c64ff79643d3c163"
     },
     {
       "name": "wix",
@@ -719,7 +727,7 @@
       "description": {
         "en": "build, manage and deploy Wix sites and apps: eCommerce, CMS and dashboard extensions."
       },
-      "stars": 33,
+      "stars": 42,
       "license": "MIT",
       "archived": false,
       "added": "2026-08-31",
@@ -729,10 +737,10 @@
         ".codex-plugin",
         "plugin.json"
       ],
-      "skills": 48,
+      "skills": 44,
       "mcp_component": true,
       "open_agent_plugins_schema": false,
-      "marketplace_pinned_ref": "4895cc9094b4fef2cf7cb7a2c408644aa58ab19d"
+      "marketplace_pinned_ref": "c53e4d488c5d038d7987a20bbc7d2a7da40652a5"
     },
     {
       "name": "xai-org/plugin-marketplace",
@@ -744,16 +752,15 @@
       "description": {
         "en": "the official marketplace itself: the vendor set above plus the `.grok-plugin` manifest format they all use."
       },
-      "stars": 276,
+      "stars": 425,
       "license": null,
       "archived": false,
       "added": "2026-08-31",
       "ships": [
-        ".grok-plugin",
-        "other formats not established"
+        ".grok-plugin"
       ],
-      "skills": null,
-      "mcp_component": false,
+      "skills": 5,
+      "mcp_component": true,
       "open_agent_plugins_schema": false,
       "marketplace_pinned_ref": null
     },
@@ -790,7 +797,7 @@
       "description": {
         "en": "paste-ready `BOT.md` setups for Grok Bot and Rakazo; every listing declares the one irreversible action it never takes without you."
       },
-      "stars": 2,
+      "stars": 26,
       "license": "MIT",
       "archived": false,
       "added": "2026-08-31",
@@ -812,7 +819,7 @@
       "description": {
         "en": "fifteen company teams as single markdown files: one installer prompt creates the named Bots, the group chat and the routines."
       },
-      "stars": 3,
+      "stars": 31,
       "license": "MIT",
       "archived": false,
       "added": "2026-08-31",
@@ -834,7 +841,7 @@
       "description": {
         "en": "spec writer, bug reproducer, PR producer and PR verifier as separate Bots, each with an explicit point where its authority ends."
       },
-      "stars": 7,
+      "stars": 71,
       "license": "CC-BY-4.0",
       "archived": false,
       "added": "2026-08-31",
@@ -854,7 +861,7 @@
       "description": {
         "en": "list, message and create Grok Bots from the terminal using the local desktop session, no token copying."
       },
-      "stars": 10,
+      "stars": 19,
       "license": "MIT",
       "archived": false,
       "added": "2026-08-31",
@@ -876,7 +883,7 @@
       "description": {
         "en": "scored operating contracts (job, never-list, L1 default, CI). Paste START.md, tap a team."
       },
-      "stars": 14,
+      "stars": 172,
       "license": "MIT",
       "archived": false,
       "added": "2026-08-31",
@@ -898,7 +905,7 @@
       "description": {
         "en": "numbered outbound motion for a Bot: intake, sending infrastructure, list build, email, LinkedIn, reply handling, daily ops."
       },
-      "stars": 20,
+      "stars": 38,
       "license": "MIT",
       "archived": false,
       "added": "2026-08-31",
@@ -920,7 +927,7 @@
       "description": {
         "en": "read, triage, search and send iMessages on macOS via a local, privacy-first launchd helper (no cloud sync)."
       },
-      "stars": 33,
+      "stars": 49,
       "license": "MIT",
       "archived": false,
       "added": "2026-08-31",
@@ -962,7 +969,7 @@
       "description": {
         "en": "seven-agent Hyperliquid trading desk for Grok Bot: research, size, execute, review."
       },
-      "stars": 78,
+      "stars": 738,
       "license": "MIT",
       "archived": false,
       "added": "2026-08-31",
@@ -987,7 +994,7 @@
       "description": {
         "en": "six-bot crew for sourced short-form video, with one role per boundary and a human gate before anything publishes."
       },
-      "stars": 1,
+      "stars": 3,
       "license": "MIT",
       "archived": false,
       "added": "2026-08-31",
@@ -1007,7 +1014,7 @@
       "description": {
         "en": "keeps the Bot mesh for routing and hands long builds to Cursor CLI, Cursor cloud agents or the grok CLI."
       },
-      "stars": 0,
+      "stars": 31,
       "license": "MIT",
       "archived": false,
       "added": "2026-08-31",
@@ -1030,7 +1037,7 @@
       "description": {
         "en": "declares a Bot crew in git, reconciles it against the account, and reports where work stopped, repeated or waited on you."
       },
-      "stars": 5,
+      "stars": 72,
       "license": "MIT",
       "archived": false,
       "added": "2026-08-31",
@@ -1052,7 +1059,7 @@
       "description": {
         "en": "`gbot`: create, update, message and inspect Bots, groups and threads from the terminal on the macOS app's own session."
       },
-      "stars": 79,
+      "stars": 220,
       "license": "MIT",
       "archived": false,
       "added": "2026-08-31",
@@ -1076,7 +1083,7 @@
       "description": {
         "en": "Discord Gateway bridge so a Bot shows online and wakes on `@mention`, with fail-closed guild, channel and author allowlists."
       },
-      "stars": 1,
+      "stars": 4,
       "license": "MIT",
       "archived": false,
       "added": "2026-08-31",
@@ -1096,7 +1103,7 @@
       "description": {
         "en": "Nix flake that repackages the official Linux `.deb` (no source build)."
       },
-      "stars": 7,
+      "stars": 14,
       "license": null,
       "archived": false,
       "added": "2026-08-31",
@@ -1116,7 +1123,7 @@
       "description": {
         "en": "adapters CLI and custom model-provider bridges (DeepSeek, Claude, Grok, OpenAI)."
       },
-      "stars": 15,
+      "stars": 21,
       "license": "MIT",
       "archived": false,
       "added": "2026-08-31",
@@ -1178,7 +1185,7 @@
       "description": {
         "en": "runs the installed Grok Bot app against a local host runtime, a local Chrome/XFCE desktop and Codex or OpenAI-compatible models."
       },
-      "stars": 27,
+      "stars": 31,
       "license": "ISC",
       "archived": false,
       "added": "2026-08-31",
@@ -1198,14 +1205,14 @@
       "description": {
         "en": "local desktop app where a crew of agents message each other in their own worktrees; everything runs on your machine."
       },
-      "stars": 38,
+      "stars": 59,
       "license": "AGPL-3.0",
       "archived": false,
       "added": "2026-08-31",
       "ships": [
         "skills only"
       ],
-      "skills": 9,
+      "skills": 11,
       "mcp_component": false,
       "open_agent_plugins_schema": false,
       "marketplace_pinned_ref": null
@@ -1240,7 +1247,7 @@
       "description": {
         "en": "local-first bot workspace on FastAPI and Next.js with a deny-by-default action gateway and an audit trail."
       },
-      "stars": 11,
+      "stars": 29,
       "license": null,
       "archived": false,
       "added": "2026-08-31",
@@ -1260,7 +1267,7 @@
       "description": {
         "en": "self-hosted multi-agent platform with persistent sandboxes and demonstration-based learning, `docker compose up`."
       },
-      "stars": 8,
+      "stars": 18,
       "license": "MIT",
       "archived": false,
       "added": "2026-08-31",
@@ -1280,7 +1287,7 @@
       "description": {
         "en": "self-hosted, open-source Grok Bot alternative assembled from OpenClaw plus any model you bring; your hardware, your credentials."
       },
-      "stars": 40,
+      "stars": 134,
       "license": "MIT",
       "archived": false,
       "added": "2026-08-31",
@@ -1300,7 +1307,7 @@
       "description": {
         "en": "unofficial terminal bridge to message your Bots from the CLI, since Grok Bot doesn't ship one."
       },
-      "stars": 0,
+      "stars": 1,
       "license": "MIT",
       "archived": false,
       "added": "2026-08-31",
@@ -1320,7 +1327,7 @@
       "description": {
         "en": "Chinese-first desktop alternative with OpenAI-compatible relay endpoints, a cloud desktop and per-bot voices."
       },
-      "stars": 6,
+      "stars": 18,
       "license": "MIT",
       "archived": false,
       "added": "2026-08-31",

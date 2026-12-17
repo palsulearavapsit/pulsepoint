@@ -6,7 +6,7 @@ What PulsePoint Is
 - Structured JSON: https://raw.githubusercontent.com/palsulearavapsit/pulsepoint/main/plugins.json
 - Structured CSV: https://raw.githubusercontent.com/palsulearavapsit/pulsepoint/main/catalog.csv
 - This guide: https://raw.githubusercontent.com/palsulearavapsit/pulsepoint/main/llms.txt
-- Stats (2026-10-04): 60 entries | 19 .grok-plugin | 26 MCP servers | 9 open agent-plugins.org schema
+- Stats (2026-12-17): 60 entries | 19 .grok-plugin | 28 MCP servers | 11 open agent-plugins.org schema
 
 How PulsePoint Verifies Plugins
 - Re-resolves every linked repository by immutable GitHub repository ID (.github/data/repo-ids.json) to prevent rename/transfer hijacks, and audits 404s and archives weekly.
@@ -37,28 +37,28 @@ Indexed Entries
 - yourai-context-plugin (https://github.com/Melade-Inc/yourai-context-plugin) by Melade — read-only hosted connector for an organization's published knowledge library and the user's own recent computer activity. [.claude-plugin, open plugin.json, MCP]
 
 ## Official xAI plugin marketplace (22)
-- axiom (https://github.com/axiomhq/skills) by Axiom — query logs and metrics in APL, run SRE investigations, build dashboards and manage monitors. [.grok-plugin, MCP]
+- axiom (https://github.com/axiomhq/skills) by Axiom — query logs and metrics in APL, run SRE investigations, build dashboards and manage monitors. [.grok-plugin, .cursor-plugin, .claude-plugin, .codex-plugin, MCP]
 - base44 (https://github.com/base44/skills) by Base44 — build and deploy Base44 full-stack apps through the CLI and the JavaScript/TypeScript SDK. [.cursor-plugin, .claude-plugin, .codex-plugin]
 - browser-use (https://github.com/browser-use/plugins) by Browser Use — give the Bot a real browser, either the user's own Chrome with its logins or an isolated cloud one. [.grok-plugin, MCP]
-- chrome-devtools (https://github.com/ChromeDevTools/chrome-devtools-mcp) by Chrome DevTools — drive and inspect a live Chrome: performance traces, network requests, source-mapped console errors. [.cursor-plugin, .claude-plugin, open plugin.json, MCP]
+- chrome-devtools (https://github.com/ChromeDevTools/chrome-devtools-mcp) by Chrome DevTools — drive and inspect a live Chrome: performance traces, network requests, source-mapped console errors. [.cursor-plugin, .claude-plugin, .codex-plugin, open plugin.json, MCP]
 - cloudflare (https://github.com/cloudflare/skills) by Cloudflare — manage Workers, KV, R2, DNS and deployments from the agent. [.cursor-plugin, .claude-plugin, .codex-plugin, open plugin.json, MCP]
 - exa (https://github.com/exa-labs/exa-grok-plugin) by Exa — real-time web search that reads the pages it finds and answers with current sources. [.grok-plugin, MCP]
-- figma (https://github.com/figma/mcp-server-guide) by Figma — read designs, variables and components straight out of Figma files. [.cursor-plugin, .claude-plugin, MCP]
+- figma (https://github.com/figma/mcp-server-guide) by Figma — read designs, variables and components straight out of Figma files. [.cursor-plugin, .claude-plugin, open plugin.json, MCP]
 - firecrawl (https://github.com/firecrawl/firecrawl-grok-plugin) by Firecrawl — turn any site into clean markdown or structured data: search, scrape, map, crawl and extract. [.grok-plugin, MCP]
 - mongodb (https://github.com/mongodb/agent-skills/tree/HEAD/plugins/mongodb) by MongoDB — connect any self-managed MongoDB deployment through its own MCP server using your connection string. [.grok-plugin, .cursor-plugin, .claude-plugin, .codex-plugin, MCP]
 - mongodb-atlas (https://github.com/mongodb/agent-skills/tree/HEAD/plugins/mongodb-atlas) by MongoDB — the managed Atlas half: sign in to explore data and manage clusters, projects, users and network access. [.grok-plugin, .cursor-plugin, .claude-plugin, .codex-plugin, MCP]
-- neon (https://github.com/xai-org/plugin-marketplace/tree/HEAD/external_plugins/neon) by Neon — Neon Serverless Postgres: manage projects and databases, pick a connection method, branch for migration testing. [.grok-plugin, other formats not established]
+- neon (https://github.com/xai-org/plugin-marketplace/tree/HEAD/external_plugins/neon) by Neon — Neon Serverless Postgres: manage projects and databases, pick a connection method, branch for migration testing. [.grok-plugin, MCP]
 - netlify (https://github.com/netlify/context-and-tools) by Netlify — serverless and edge functions, Blobs storage, managed Postgres, forms, caching and the Netlify CLI. [.grok-plugin, .cursor-plugin, .claude-plugin, open plugin.json, MCP]
-- pstack (https://github.com/cursor/plugins/tree/HEAD/pstack) by Cursor — agent playbooks for investigation, design, review, verification and parallel subagent work. [.cursor-plugin]
+- pstack (https://github.com/cursor/plugins/tree/HEAD/pstack) by Cursor — agent playbooks for investigation, design, review, verification and parallel subagent work. [.cursor-plugin, open plugin.json]
 - railway (https://github.com/railwayapp/railway-skills/tree/HEAD/plugins/railway) by Railway — deploy services, read build logs and manage environment variables. [.grok-plugin, .cursor-plugin, .claude-plugin, .codex-plugin, MCP]
 - sentry (https://github.com/getsentry/plugin-grok) by Sentry — read error reports, analyze stack traces and search issues by fingerprint from the agent. [.grok-plugin, MCP]
 - stripe (https://github.com/stripe/ai/tree/HEAD/providers/grok/plugin) by Stripe — payments, subscriptions and billing objects from the agent, test mode included. [.grok-plugin, MCP]
 - superpowers (https://github.com/obra/superpowers) by obra — the largest general skill collection shipped in the marketplace; planning, debugging and writing workflows. [.cursor-plugin, .claude-plugin, .codex-plugin]
-- tavily [archived] (https://github.com/tavily-ai/tavily-grok-plugin) by Tavily — web search, content extraction, crawling and deep research over a hosted MCP server with OAuth. Archived upstream (last push 2026-11-10) and read-only. [.grok-plugin, MCP]
+- tavily (https://github.com/tavily-ai/tavily-grok-plugin) by Tavily — web search, content extraction, crawling and deep research over a hosted MCP server with OAuth. Archived upstream (last push 2026-11-10) and read-only. [.grok-plugin, .cursor-plugin, .claude-plugin, .codex-plugin, MCP]
 - tinyfish (https://github.com/tinyfish-io/tinyfish-web-agent-integrations/tree/HEAD/grok) by TinyFish — goal-driven browser automation on live sites, including authenticated ones, via saved browser profiles. [.grok-plugin, MCP]
 - vercel (https://github.com/vercel/vercel-plugin) by Vercel — manage deployments, check build status, read logs, configure domains. [.cursor-plugin, .claude-plugin, MCP]
 - wix (https://github.com/wix/skills) by Wix — build, manage and deploy Wix sites and apps: eCommerce, CMS and dashboard extensions. [.cursor-plugin, .claude-plugin, .codex-plugin, plugin.json, MCP]
-- xai-org/plugin-marketplace (https://github.com/xai-org/plugin-marketplace) by xAI — the official marketplace itself: the vendor set above plus the `.grok-plugin` manifest format they all use. [.grok-plugin, other formats not established]
+- xai-org/plugin-marketplace (https://github.com/xai-org/plugin-marketplace) by xAI — the official marketplace itself: the vendor set above plus the `.grok-plugin` manifest format they all use. [.grok-plugin, MCP]
 
 ## Grok Bot skills (11)
 - botskills (https://github.com/PramodDutta/botskills) by PramodDutta — paste-ready `BOT.md` setups for Grok Bot and Rakazo; every listing declares the one irreversible action it never takes without you. [skills only]
