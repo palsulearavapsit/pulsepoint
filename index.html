@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulsePoint — Grok Bot Skill & Plugin Registry</title>
+  <meta name="description" content="Self-verifying Grok Bot skill, MCP server, and plugin registry with automated link liveness, repo health audits, and LLM-ready manifests." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            surface: {
+              950: '#07090e',
+              900: '#0c1018',
+              850: '#111722',
+              800: '#161e2e',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    body {
+      background-color: #07090e;
+      color: #e2e8f0;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -15%, rgba(56, 189, 248, 0.14), transparent),
+        radial-gradient(ellipse 60% 40% at 85% 10%, rgba(139, 92, 246, 0.10), transparent),
+        linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      background-attachment: fixed;
+    }
+    .glass-panel {
+      background: rgba(12, 16, 24, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .tab-panel {
+      display: none;
+    }
+    .tab-panel.active {
+      display: block;
+      animation: fadeIn 0.18s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0c1018;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #243044;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #33445f;
+    }
+  </style>
+</head>
+<body class="min-h-screen font-sans antialiased selection:bg-sky-500/30 selection:text-sky-100">
+
+  <!-- Top Navigation / Header -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 glass-panel">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col gap-3 py-4 lg:flex-row lg:items-center lg:justify-between">
+        <div class="flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div class="flex h-10 w-10 items-center justify-center rounded-xl border border-sky-400/30 bg-gradient-to-br from-sky-500/20 to-violet-500/20 shadow-lg shadow-sky-500/10">
+              <span class="text-xl" aria-hidden="true">⚡</span>
+            </div>
+            <div>
+              <div class="flex items-center gap-2.5">
+                <h1 class="text-lg font-bold tracking-tight text-white sm:text-xl">PulsePoint</h1>
+                <span class="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-[11px] font-medium text-emerald-300">
+                  self-verifying
+                </span>
+              </div>
+              <p class="text-xs text-slate-400 sm:text-sm">
+                Grok Bot skill, MCP server &amp; plugin registry
+              </p>
+            </div>
+          </div>
+
+          <a
+            href="https://github.com/palsulearavapsit/pulsepoint"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-lg border border-slate-700/80 bg-slate-900/90 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-sky-500/50 hover:text-white lg:hidden"
+          >
+            <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
+            </svg>
+            GitHub
+          </a>
+        </div>
+
+        <!-- Live Badge Pills & GitHub Link -->
+        <div class="flex flex-wrap items-center gap-2">
+          <div id="badge-entries" class="inline-flex items-center overflow-hidden rounded-md border border-slate-700/80 bg-slate-900/90 font-mono text-xs">
+            <span class="bg-slate-800/90 px-2.5 py-1 text-slate-300">entries</span>
+            <span class="bg-violet-600/25 px-2.5 py-1 font-semibold text-violet-300" data-badge-value>—</span>
+          </div>
+          <div id="badge-manifests" class="inline-flex items-center overflow-hidden rounded-md border border-slate-700/80 bg-slate-900/90 font-mono text-xs">
+            <span class="bg-slate-800/90 px-2.5 py-1 text-slate-300">ship .grok-plugin</span>
+            <span class="bg-sky-600/25 px-2.5 py-1 font-semibold text-sky-300" data-badge-value>—</span>
+          </div>
+          <div id="badge-checked" class="inline-flex items-center overflow-hidden rounded-md border border-slate-700/80 bg-slate-900/90 font-mono text-xs">
+            <span class="bg-slate-800/90 px-2.5 py-1 text-slate-300">last checked</span>
+            <span class="bg-blue-600/20 px-2.5 py-1 font-medium text-blue-300" data-badge-value>—</span>
+          </div>
+
+          <a
+            href="https://github.com/palsulearavapsit/pulsepoint"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="ml-1 hidden items-center gap-2 rounded-lg border border-slate-700/80 bg-slate-900/90 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-sky-500/50 hover:bg-slate-800 hover:text-white lg:inline-flex"
+          >
+            <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
+            </svg>
+            palsulearavapsit/pulsepoint
+          </a>
+        </div>
+      </div>
+
+      <!-- Tab Navigation -->
+      <nav class="-mb-px flex gap-1 overflow-x-auto" aria-label="Dashboard sections">
+        <button type="button" data-tab="registry" class="tab-btn whitespace-nowrap border-b-2 border-sky-400 px-4 py-2.5 text-sm font-medium text-sky-300 transition">
+          Registry Explorer
+        </button>
+        <button type="button" data-tab="audit" class="tab-btn whitespace-nowrap border-b-2 border-transparent px-4 py-2.5 text-sm font-medium text-slate-400 transition hover:text-slate-200">
+          Health &amp; Security Audit
+        </button>
+        <button type="button" data-tab="pipeline" class="tab-btn whitespace-nowrap border-b-2 border-transparent px-4 py-2.5 text-sm font-medium text-slate-400 transition hover:text-slate-200">
+          CI/CD Pipeline
+        </button>
+        <button type="button" data-tab="manifests" class="tab-btn whitespace-nowrap border-b-2 border-transparent px-4 py-2.5 text-sm font-medium text-slate-400 transition hover:text-slate-200">
+          Manifests &amp; LLM View
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+
+    <!-- Notice Banner (file:// or partial load fallback warnings) -->
+    <div id="status-banner" class="mb-6 hidden rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-200">
+      <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <div id="status-banner-text"></div>
+        <button type="button" id="dismiss-banner" class="self-start rounded-md border border-amber-400/30 px-2.5 py-1 text-xs font-medium text-amber-200 hover:bg-amber-500/20 sm:self-auto">
+          Dismiss
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 1: REGISTRY EXPLORER ==================== -->
+    <section id="tab-registry" class="tab-panel active space-y-6">
+      <!-- Quick KPI Strip -->
+      <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div class="rounded-xl border border-slate-800 bg-surface-900/90 p-4">
+          <div class="text-xs font-medium text-slate-400">Indexed Entries</div>
+          <div id="kpi-total" class="mt-1 font-mono text-2xl font-bold text-white">—</div>
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-surface-900/90 p-4">
+          <div class="text-xs font-medium text-slate-400"><code>.grok-plugin</code></div>
+          <div id="kpi-grok" class="mt-1 font-mono text-2xl font-bold text-sky-300">—</div>
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-surface-900/90 p-4">
+          <div class="text-xs font-medium text-slate-400">MCP Servers</div>
+          <div id="kpi-mcp" class="mt-1 font-mono text-2xl font-bold text-violet-300">—</div>
+        </div>
+        <div class="rounded-xl border border-slate-800 bg-surface-900/90 p-4">
+          <div class="text-xs font-medium text-slate-400">Open Standard Schema</div>
+          <div id="kpi-open" class="mt-1 font-mono text-2xl font-bold text-emerald-300">—</div>
+        </div>
+      </div>
+
+      <!-- Controls Bar -->
+      <div class="rounded-2xl border border-slate-800 bg-surface-900/80 p-4 space-y-4">
+        <div class="flex flex-col gap-3 lg:flex-row lg:items-center">
+          <!-- Search -->
+          <div class="relative flex-1">
+            <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <input
+              id="search-input"
+              type="search"
+              placeholder="Search by name, author, owner/repo, or description..."
+              class="w-full rounded-xl border border-slate-700/80 bg-surface-950 py-2.5 pl-10 pr-4 text-sm text-slate-100 placeholder-slate-500 outline-none transition focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20"
+            />
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <!-- Section Filter -->
+            <select
+              id="section-select"
+              aria-label="Filter by section"
+              class="rounded-xl border border-slate-700/80 bg-surface-950 px-3 py-2.5 text-sm text-slate-200 outline-none focus:border-sky-500"
+            >
+              <option value="all">All Sections</option>
+            </select>
+
+            <!-- Sort -->
+            <select
+              id="sort-select"
+              aria-label="Sort entries"
+              class="rounded-xl border border-slate-700/80 bg-surface-950 px-3 py-2.5 text-sm text-slate-200 outline-none focus:border-sky-500"
+            >
+              <option value="stars">Sort: Stars (High → Low)</option>
+              <option value="name">Sort: Name (A → Z)</option>
+              <option value="added">Sort: First Seen (Newest)</option>
+            </select>
+
+            <!-- Card / Table Toggle -->
+            <div class="inline-flex rounded-xl border border-slate-700/80 bg-surface-950 p-1" role="group" aria-label="View mode">
+              <button type="button" id="view-cards-btn" class="rounded-lg bg-sky-500/20 px-3 py-1.5 text-xs font-medium text-sky-300 transition">
+                Cards
+              </button>
+              <button type="button" id="view-table-btn" class="rounded-lg px-3 py-1.5 text-xs font-medium text-slate-400 transition hover:text-slate-200">
+                Table
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filter Chips + Count -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2" id="filter-chips">
+            <button type="button" data-filter="all" class="chip-btn rounded-full border border-sky-500/50 bg-sky-500/15 px-3 py-1 text-xs font-medium text-sky-200 transition">
+              All
+            </button>
+            <button type="button" data-filter="grok" class="chip-btn rounded-full border border-slate-700 bg-surface-950 px-3 py-1 text-xs font-medium text-slate-300 transition hover:border-slate-500">
+              <code>.grok-plugin</code>
+            </button>
+            <button type="button" data-filter="mcp" class="chip-btn rounded-full border border-slate-700 bg-surface-950 px-3 py-1 text-xs font-medium text-slate-300 transition hover:border-slate-500">
+              MCP Server
+            </button>
+            <button type="button" data-filter="open" class="chip-btn rounded-full border border-slate-700 bg-surface-950 px-3 py-1 text-xs font-medium text-slate-300 transition hover:border-slate-500">
+              Open <code>agent-plugins.org</code> schema
+            </button>
+            <button type="button" data-filter="archived" class="chip-btn rounded-full border border-slate-700 bg-surface-950 px-3 py-1 text-xs font-medium text-slate-300 transition hover:border-slate-500">
+              Archived
+            </button>
+          </div>
+          <div class="flex items-center gap-3 text-xs text-slate-400">
+            <span id="results-count">Loading entries...</span>
+            <button type="button" id="reset-filters-btn" class="hidden text-sky-400 hover:text-sky-300 underline underline-offset-2">
+              Reset
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Registry Output Container -->
+      <div id="registry-container">
+        <div class="rounded-2xl border border-slate-800 bg-surface-900/70 p-10 text-center text-sm text-slate-400">
+          Loading <code>plugins.json</code>...
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: HEALTH & SECURITY AUDIT ==================== -->
+    <section id="tab-audit" class="tab-panel space-y-6">
+      <div class="grid gap-6 lg:grid-cols-2">
+        <!-- Link Check Breakdown -->
+        <div class="rounded-2xl border border-slate-800 bg-surface-900/85 p-5 sm:p-6">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <h2 class="text-base font-semibold text-white">Link Check Classification</h2>
+              <p class="mt-1 text-xs text-slate-400">
+                Read from <code class="text-slate-300">link-report.json</code> (generated by <code class="text-slate-300">check-links.mjs</code>)
+              </p>
+            </div>
+            <span id="link-total-pill" class="rounded-full border border-slate-700 bg-surface-950 px-2.5 py-1 font-mono text-xs text-slate-300">
+              0 checked
+            </span>
+          </div>
+
+          <!-- Stacked Bar -->
+          <div class="mt-5 h-3 w-full overflow-hidden rounded-full bg-surface-950 border border-slate-800 flex" id="link-progress-bar">
+            <div class="h-full bg-emerald-500 transition-all" style="width: 0%"></div>
+            <div class="h-full bg-sky-500 transition-all" style="width: 0%"></div>
+            <div class="h-full bg-amber-500 transition-all" style="width: 0%"></div>
+            <div class="h-full bg-rose-500 transition-all" style="width: 0%"></div>
+          </div>
+
+          <!-- 4 Buckets -->
+          <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <div class="rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-3">
+              <div class="text-[11px] font-medium uppercase tracking-wider text-emerald-300">Alive</div>
+              <div id="bucket-alive" class="mt-1 font-mono text-xl font-bold text-white">—</div>
+              <div class="mt-0.5 text-[11px] text-slate-400">HTTP &lt; 400</div>
+            </div>
+            <div class="rounded-xl border border-sky-500/20 bg-sky-500/5 p-3">
+              <div class="text-[11px] font-medium uppercase tracking-wider text-sky-300">Confirmed</div>
+              <div id="bucket-confirmed" class="mt-1 font-mono text-xl font-bold text-white">—</div>
+              <div class="mt-0.5 text-[11px] text-slate-400">Registry API proof</div>
+            </div>
+            <div class="rounded-xl border border-amber-500/20 bg-amber-500/5 p-3">
+              <div class="text-[11px] font-medium uppercase tracking-wider text-amber-300">Challenged</div>
+              <div id="bucket-challenged" class="mt-1 font-mono text-xl font-bold text-white">—</div>
+              <div class="mt-0.5 text-[11px] text-slate-400">Bot wall detected</div>
+            </div>
+            <div class="rounded-xl border border-rose-500/20 bg-rose-500/5 p-3">
+              <div class="text-[11px] font-medium uppercase tracking-wider text-rose-300">Broken</div>
+              <div id="bucket-broken" class="mt-1 font-mono text-xl font-bold text-white">—</div>
+              <div class="mt-0.5 text-[11px] text-slate-400">&ge; 400 no wall</div>
+            </div>
+          </div>
+
+          <div id="link-report-details" class="mt-4 text-xs text-slate-400"></div>
+        </div>
+
+        <!-- Immutable Repo ID Hijack Protection -->
+        <div class="rounded-2xl border border-slate-800 bg-surface-900/85 p-5 sm:p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <h2 class="text-base font-semibold text-white">Immutable Repo ID Hijack Protection</h2>
+                <p class="mt-1 text-xs text-slate-400">
+                  Backed by <code class="text-slate-300">.github/data/repo-ids.json</code> &amp; <code class="text-slate-300">resolve-names.mjs</code>
+                </p>
+              </div>
+              <span id="repoid-count-pill" class="rounded-full border border-violet-500/30 bg-violet-500/10 px-2.5 py-1 font-mono text-xs text-violet-300">
+                — tracked IDs
+              </span>
+            </div>
+
+            <div class="mt-4 rounded-xl border border-slate-800 bg-surface-950/90 p-3.5 text-xs leading-relaxed text-slate-300">
+              When a GitHub repository is renamed or transferred, the old <code class="text-sky-300">owner/repo</code> slug redirects
+              until someone claims the vacated name—at which point a slug lookup resolves the <span class="text-amber-300 font-medium">squatter's</span> repo.
+              PulsePoint records every repo's immutable numeric ID and queries <code class="text-emerald-300">GET /repositories/{id}</code>, which only the original repository can answer.
+            </div>
+
+            <!-- Interactive Repo ID Lookup -->
+            <div class="mt-4">
+              <label for="repoid-search" class="block text-xs font-medium text-slate-300 mb-1.5">
+                Quick Lookup (slug or numeric ID)
+              </label>
+              <input
+                id="repoid-search"
+                type="search"
+                placeholder="e.g. wolfqing/OpenSuperBot, stripe/ai, or 1331719870..."
+                class="w-full rounded-xl border border-slate-700/80 bg-surface-950 px-3.5 py-2 text-sm text-slate-100 placeholder-slate-500 outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20"
+              />
+              <div id="repoid-results" class="mt-3 max-h-48 space-y-1.5 overflow-y-auto pr-1 text-xs"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Entry Health Report -->
+      <div class="rounded-2xl border border-slate-800 bg-surface-900/85 p-5 sm:p-6">
+        <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 class="text-base font-semibold text-white">Latest Entry Health Report</h2>
+            <p class="mt-0.5 text-xs text-slate-400">
+              Rendered from <code class="text-slate-300">entry-health-report.md</code> (weekly GitHub API audit for 404s, redirects &amp; archives)
+            </p>
+          </div>
+          <span class="rounded-full border border-slate-700 bg-surface-950 px-3 py-1 font-mono text-xs text-slate-300">
+            Advisory · Never blocks PRs
+          </span>
+        </div>
+        <div id="entry-health-rendered" class="mt-5 space-y-4 text-sm text-slate-300">
+          Loading <code>entry-health-report.md</code>...
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: CI/CD PIPELINE ==================== -->
+    <section id="tab-pipeline" class="tab-panel space-y-6">
+      <div class="rounded-2xl border border-slate-800 bg-surface-900/85 p-5 sm:p-6">
+        <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 class="text-base font-semibold text-white">Automated Verification &amp; Catalog Workflows</h2>
+            <p class="mt-1 text-xs text-slate-400">
+              All scheduled jobs share the <code class="text-sky-300">catalog-walk</code> concurrency group (<code class="text-slate-300">cancel-in-progress: false</code>) so walks queue instead of draining the 5,000 req/hr GitHub REST budget or publishing partial catalogs.
+            </p>
+          </div>
+          <span class="rounded-full border border-sky-500/30 bg-sky-500/10 px-3 py-1 font-mono text-xs text-sky-300">
+            4 GitHub Actions Workflows
+          </span>
+        </div>
+
+        <!-- Daily Rebuild Flow Strip -->
+        <div class="mt-5 rounded-xl border border-slate-800 bg-surface-950/80 p-4">
+          <div class="mb-2.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+            Daily Catalog Rebuild Sequence (<code class="text-slate-300">verify-catalog.yml</code>)
+          </div>
+          <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
+            <span class="rounded-lg border border-violet-500/30 bg-violet-500/10 px-2.5 py-1.5 text-violet-200">1. resolve-names.mjs</span>
+            <span class="text-slate-500">&rarr;</span>
+            <span class="rounded-lg border border-sky-500/30 bg-sky-500/10 px-2.5 py-1.5 text-sky-200">2. build-catalog.mjs</span>
+            <span class="text-slate-500">&rarr;</span>
+            <span class="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1.5 text-emerald-200">3. refresh-events.mjs</span>
+            <span class="text-slate-500">&rarr;</span>
+            <span class="rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 py-1.5 text-slate-200">4. Commit only on diff</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Workflow Cards -->
+      <div class="grid gap-4 md:grid-cols-2">
+        <!-- verify-catalog.yml -->
+        <article class="rounded-2xl border border-slate-800 bg-surface-900/85 p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="font-mono text-xs text-sky-400">.github/workflows/verify-catalog.yml</span>
+                <h3 class="mt-1 text-base font-semibold text-white">verify-catalog</h3>
+              </div>
+              <span class="rounded-full border border-sky-500/30 bg-sky-500/10 px-2.5 py-0.5 font-mono text-[11px] text-sky-300">
+                Daily · 08:53 UTC
+              </span>
+            </div>
+            <p class="mt-2.5 text-xs leading-relaxed text-slate-300">
+              Re-resolves canonical repository names by immutable ID, walks every entry's live GitHub tree to rebuild derived catalog files and badges, refreshes events if present, and commits only when outputs actually changed.
+            </p>
+          </div>
+          <div class="mt-4 space-y-2 border-t border-slate-800/80 pt-3 text-xs">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="rounded bg-surface-950 px-2 py-0.5 font-mono text-slate-300 border border-slate-800">cron: '53 8 * * *'</span>
+              <span class="rounded bg-surface-950 px-2 py-0.5 font-mono text-slate-300 border border-slate-800">workflow_dispatch</span>
+              <span class="rounded bg-violet-500/10 px-2 py-0.5 font-mono text-violet-300 border border-violet-500/20">group: catalog-walk</span>
+            </div>
+            <div class="font-mono text-[11px] text-slate-400">
+              Runs: <span class="text-slate-200">resolve-names.mjs</span>, <span class="text-slate-200">build-catalog.mjs</span>, <span class="text-slate-200">refresh-events.mjs</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- link-check.yml -->
+        <article class="rounded-2xl border border-slate-800 bg-surface-900/85 p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="font-mono text-xs text-emerald-400">.github/workflows/link-check.yml</span>
+                <h3 class="mt-1 text-base font-semibold text-white">Weekly link check</h3>
+              </div>
+              <span class="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[11px] text-emerald-300">
+                Mondays · 06:21 UTC
+              </span>
+            </div>
+            <p class="mt-2.5 text-xs leading-relaxed text-slate-300">
+              Sweeps external links with bot-wall signature detection and authoritative registry API side-checks (GitHub, npm, PyPI, crates.io), writing <code class="text-slate-200">link-report.json</code> and managing an automated GitHub issue when links break.
+            </p>
+          </div>
+          <div class="mt-4 space-y-2 border-t border-slate-800/80 pt-3 text-xs">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="rounded bg-surface-950 px-2 py-0.5 font-mono text-slate-300 border border-slate-800">cron: '21 6 * * 1'</span>
+              <span class="rounded bg-surface-950 px-2 py-0.5 font-mono text-slate-300 border border-slate-800">workflow_dispatch</span>
+              <span class="rounded bg-violet-500/10 px-2 py-0.5 font-mono text-violet-300 border border-violet-500/20">group: catalog-walk</span>
+            </div>
+            <div class="font-mono text-[11px] text-slate-400">
+              Runs: <span class="text-slate-200">check-links.mjs README.md</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- entry-health.yml -->
+        <article class="rounded-2xl border border-slate-800 bg-surface-900/85 p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="font-mono text-xs text-amber-400">.github/workflows/entry-health.yml</span>
+                <h3 class="mt-1 text-base font-semibold text-white">Entry health</h3>
+              </div>
+              <span class="rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 font-mono text-[11px] text-amber-300">
+                Mondays · 07:19 UTC
+              </span>
+            </div>
+            <p class="mt-2.5 text-xs leading-relaxed text-slate-300">
+              Resolves every linked GitHub repository via the REST API to catch rot that returns HTTP 200 (renamed redirects, archived upstream repos, and 404 deletions) and writes <code class="text-slate-200">entry-health-report.md</code>.
+            </p>
+          </div>
+          <div class="mt-4 space-y-2 border-t border-slate-800/80 pt-3 text-xs">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="rounded bg-surface-950 px-2 py-0.5 font-mono text-slate-300 border border-slate-800">cron: '19 7 * * 1'</span>
+              <span class="rounded bg-surface-950 px-2 py-0.5 font-mono text-slate-300 border border-slate-800">workflow_dispatch</span>
+              <span class="rounded bg-violet-500/10 px-2 py-0.5 font-mono text-violet-300 border border-violet-500/20">group: catalog-walk</span>
+            </div>
+            <div class="font-mono text-[11px] text-slate-400">
+              Runs: <span class="text-slate-200">entry-health.mjs README.md plugins.json</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- pr-validate.yml -->
+        <article class="rounded-2xl border border-slate-800 bg-surface-900/85 p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="font-mono text-xs text-violet-400">.github/workflows/pr-validate.yml</span>
+                <h3 class="mt-1 text-base font-semibold text-white">PR validate</h3>
+              </div>
+              <span class="rounded-full border border-violet-500/30 bg-violet-500/10 px-2.5 py-0.5 font-mono text-[11px] text-violet-300">
+                On PR · README.md
+              </span>
+            </div>
+            <p class="mt-2.5 text-xs leading-relaxed text-slate-300">
+              Validates newly added <code class="text-slate-200">README.md</code> entry lines against the curated bullet format and posts a non-blocking review comment. Deliberately excluded from <code class="text-slate-200">catalog-walk</code> so contributor PRs never queue.
+            </p>
+          </div>
+          <div class="mt-4 space-y-2 border-t border-slate-800/80 pt-3 text-xs">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="rounded bg-surface-950 px-2 py-0.5 font-mono text-slate-300 border border-slate-800">pull_request (README.md)</span>
+              <span class="rounded bg-emerald-500/10 px-2 py-0.5 font-mono text-emerald-300 border border-emerald-500/20">no queue lock</span>
+            </div>
+            <div class="font-mono text-[11px] text-slate-400">
+              Runs: <span class="text-slate-200">git diff regex check + actions/github-script@v7</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: MANIFESTS & LLM VIEW ==================== -->
+    <section id="tab-manifests" class="tab-panel space-y-6">
+      <!-- CSV Download Card -->
+      <div class="flex flex-col gap-4 rounded-2xl border border-slate-800 bg-surface-900/85 p-5 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h2 class="text-base font-semibold text-white">Tabular Catalog Export (<code class="text-sky-300">catalog.csv</code>)</h2>
+          <p class="mt-1 text-xs text-slate-400">
+            27-column CSV containing stars, licenses, pinned SHAs, manifest flags (<code class="text-slate-300">ships_grok</code>, <code class="text-slate-300">ships_cursor</code>, <code class="text-slate-300">ships_claude</code>, <code class="text-slate-300">ships_codex</code>), skills, MCP flags, and first-seen dates.
+          </p>
+        </div>
+        <a
+          href="./catalog.csv"
+          download="catalog.csv"
+          class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-sky-500/40 bg-sky-500/15 px-4 py-2.5 text-xs font-semibold text-sky-200 transition hover:bg-sky-500/25"
+        >
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+          </svg>
+          Download catalog.csv
+        </a>
+      </div>
+
+      <div class="grid gap-6 lg:grid-cols-2">
+        <!-- llms.txt Viewer -->
+        <div class="rounded-2xl border border-slate-800 bg-surface-900/85 flex flex-col overflow-hidden">
+          <div class="flex items-center justify-between border-b border-slate-800 px-5 py-3.5">
+            <div>
+              <h3 class="font-mono text-sm font-semibold text-white">llms.txt</h3>
+              <p class="text-[11px] text-slate-400">Token-efficient LLM routing guide</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <a href="./llms.txt" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-slate-700 px-2.5 py-1 text-xs text-slate-300 hover:border-slate-500 hover:text-white">
+                Raw
+              </a>
+              <button type="button" id="copy-llms-btn" class="rounded-lg border border-sky-500/40 bg-sky-500/15 px-3 py-1 text-xs font-medium text-sky-200 transition hover:bg-sky-500/25">
+                Copy
+              </button>
+            </div>
+          </div>
+          <pre id="llms-content" class="max-h-[460px] overflow-auto bg-surface-950/90 p-4 font-mono text-xs leading-relaxed text-slate-300 whitespace-pre-wrap">Loading llms.txt...</pre>
+        </div>
+
+        <!-- plugins.json Viewer -->
+        <div class="rounded-2xl border border-slate-800 bg-surface-900/85 flex flex-col overflow-hidden">
+          <div class="flex items-center justify-between border-b border-slate-800 px-5 py-3.5">
+            <div>
+              <h3 class="font-mono text-sm font-semibold text-white">plugins.json</h3>
+              <p id="plugins-meta-label" class="text-[11px] text-slate-400">Machine-readable plugin catalog</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <a href="./plugins.json" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-slate-700 px-2.5 py-1 text-xs text-slate-300 hover:border-slate-500 hover:text-white">
+                Raw
+              </a>
+              <button type="button" id="copy-plugins-btn" class="rounded-lg border border-violet-500/40 bg-violet-500/15 px-3 py-1 text-xs font-medium text-violet-200 transition hover:bg-violet-500/25">
+                Copy
+              </button>
+            </div>
+          </div>
+          <pre id="plugins-json-content" class="max-h-[460px] overflow-auto bg-surface-950/90 p-4 font-mono text-xs leading-relaxed text-slate-300">Loading plugins.json...</pre>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="mt-12 border-t border-slate-800/80 py-6 text-center text-xs text-slate-500">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+      <span>PulsePoint · Zero-build static dashboard reading live repository artifacts.</span>
+      <span class="font-mono text-slate-400">palsulearavapsit/pulsepoint</span>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const state = {
+        pluginsData: null,
+        entries: [],
+        viewMode: 'cards',
+        filter: 'all',
+        section: 'all',
+        sort: 'stars',
+        search: '',
+        llmsText: '',
+        pluginsRawText: '',
+        repoIds: {},
+      };
+
+      const warnings = [];
+
+      function escHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function showWarning(msg) {
+        if (!warnings.includes(msg)) warnings.push(msg);
+        const banner = document.getElementById('status-banner');
+        const text = document.getElementById('status-banner-text');
+        if (!banner || !text) return;
+        text.innerHTML = warnings.map((w) => `<p>${w}</p>`).join('');
+        banner.classList.remove('hidden');
+      }
+
+      document.getElementById('dismiss-banner')?.addEventListener('click', () => {
+        document.getElementById('status-banner')?.classList.add('hidden');
+      });
+
+      if (window.location.protocol === 'file:') {
+        showWarning(
+          'Opened over <code>file://</code> — browsers block <code>fetch()</code> requests for local JSON/Markdown files. Run <code>npx serve .</code> or <code>python -m http.server</code> in the repo root for live data.'
+        );
+      }
+
+      async function safeFetch(path, type = 'json') {
+        try {
+          const res = await fetch(path, { cache: 'no-store' });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const text = await res.text();
+          if (type === 'json') {
+            return { ok: true, data: JSON.parse(text), raw: text };
+          }
+          return { ok: true, data: text, raw: text };
+        } catch (err) {
+          return { ok: false, error: err && err.message ? err.message : 'Unavailable' };
+        }
+      }
+
+      /* ---------------- Tabs ---------------- */
+      const tabButtons = Array.from(document.querySelectorAll('.tab-btn'));
+      const tabPanels = Array.from(document.querySelectorAll('.tab-panel'));
+
+      function setActiveTab(tabId) {
+        for (const btn of tabButtons) {
+          const active = btn.dataset.tab === tabId;
+          btn.classList.toggle('border-sky-400', active);
+          btn.classList.toggle('text-sky-300', active);
+          btn.classList.toggle('border-transparent', !active);
+          btn.classList.toggle('text-slate-400', !active);
+        }
+        for (const panel of tabPanels) {
+          panel.classList.toggle('active', panel.id === `tab-${tabId}`);
+        }
+        if (history.replaceState) {
+          history.replaceState(null, '', `#${tabId}`);
+        }
+      }
+
+      for (const btn of tabButtons) {
+        btn.addEventListener('click', () => setActiveTab(btn.dataset.tab));
+      }
+
+      const initialHash = window.location.hash.replace('#', '');
+      if (['registry', 'audit', 'pipeline', 'manifests'].includes(initialHash)) {
+        setActiveTab(initialHash);
+      }
+
+      /* ---------------- Badges ---------------- */
+      function setBadge(id, value) {
+        const el = document.querySelector(`#${id} [data-badge-value]`);
+        if (el && value) el.textContent = value;
+      }
+
+      function formatCheckedAt(iso) {
+        if (!iso) return '—';
+        const d = new Date(iso);
+        if (Number.isNaN(d.getTime())) return iso;
+        return d.toISOString().slice(0, 16).replace('T', ' ') + ' UTC';
+      }
+
+      /* ---------------- Registry Explorer ---------------- */
+      function manifestBadgeHtml(label) {
+        const styles = {
+          '.grok-plugin': 'border-sky-500/40 bg-sky-500/15 text-sky-300',
+          '.cursor-plugin': 'border-indigo-500/35 bg-indigo-500/15 text-indigo-300',
+          '.claude-plugin': 'border-amber-500/35 bg-amber-500/15 text-amber-300',
+          '.codex-plugin': 'border-emerald-500/35 bg-emerald-500/15 text-emerald-300',
+          'open plugin.json': 'border-teal-500/40 bg-teal-500/15 text-teal-200',
+          'plugin.json': 'border-slate-600 bg-slate-800/80 text-slate-300',
+          'MCP only': 'border-violet-500/35 bg-violet-500/15 text-violet-300',
+          'skills only': 'border-slate-700 bg-slate-800/70 text-slate-300',
+        };
+        const cls = styles[label] || 'border-slate-700 bg-slate-800/70 text-slate-400';
+        return `<span class="inline-flex items-center rounded-md border px-2 py-0.5 font-mono text-[11px] ${cls}">${escHtml(label)}</span>`;
+      }
+
+      function tagBadgeHtml(tag) {
+        const styles = {
+          production: 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300',
+          beta: 'border-sky-500/30 bg-sky-500/10 text-sky-300',
+          experimental: 'border-amber-500/30 bg-amber-500/10 text-amber-300',
+          guide: 'border-slate-600 bg-slate-800 text-slate-300',
+        };
+        const cls = styles[tag] || 'border-slate-700 bg-slate-800 text-slate-300';
+        return `<span class="inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-medium ${cls}">${escHtml(tag)}</span>`;
+      }
+
+      function getFilteredEntries() {
+        const q = state.search.trim().toLowerCase();
+        const filtered = state.entries.filter((e) => {
+          if (state.section !== 'all' && e.section !== state.section) return false;
+          if (state.filter === 'grok' && !(e.ships || []).includes('.grok-plugin')) return false;
+          if (state.filter === 'mcp' && !e.mcp_component) return false;
+          if (state.filter === 'open' && !e.open_agent_plugins_schema) return false;
+          if (state.filter === 'archived' && !e.archived) return false;
+          if (q) {
+            const desc = (e.description && e.description.en) || '';
+            const hay = `${e.name} ${e.author} ${e.repo || ''} ${e.section} ${e.tag} ${desc}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        filtered.sort((a, b) => {
+          if (state.sort === 'stars') {
+            return (b.stars ?? -1) - (a.stars ?? -1) || a.name.localeCompare(b.name);
+          }
+          if (state.sort === 'added') {
+            return String(b.added || '').localeCompare(String(a.added || '')) || (b.stars ?? 0) - (a.stars ?? 0);
+          }
+          return a.name.toLowerCase().localeCompare(b.name.toLowerCase());
+        });
+
+        return filtered;
+      }
+
+      function renderRegistry() {
+        const container = document.getElementById('registry-container');
+        const countEl = document.getElementById('results-count');
+        const resetBtn = document.getElementById('reset-filters-btn');
+        if (!container) return;
+
+        if (!state.entries.length) {
+          countEl.textContent = '0 entries';
+          container.innerHTML = `
+            <div class="rounded-2xl border border-slate-800 bg-surface-900/70 p-10 text-center text-sm text-slate-400">
+              Could not load entries from <code>plugins.json</code>. Serve this repository over HTTP (e.g. <code>npx serve .</code>) to view live data.
+            </div>`;
+          return;
+        }
+
+        const list = getFilteredEntries();
+        const isFiltered = state.filter !== 'all' || state.section !== 'all' || state.search.trim() !== '';
+        countEl.textContent = `Showing ${list.length} of ${state.entries.length} entries`;
+        resetBtn?.classList.toggle('hidden', !isFiltered);
+
+        if (!list.length) {
+          container.innerHTML = `
+            <div class="rounded-2xl border border-slate-800 bg-surface-900/70 p-10 text-center text-sm text-slate-400">
+              No entries match the current filters.
+            </div>`;
+          return;
+        }
+
+        if (state.viewMode === 'table') {
+          const rows = list.map((e) => {
+            const ships = (e.ships || []).map(manifestBadgeHtml).join(' ');
+            const mcpBadge = e.mcp_component
+              ? '<span class="inline-flex items-center rounded-md border border-violet-500/35 bg-violet-500/15 px-2 py-0.5 font-mono text-[11px] text-violet-300">MCP</span>'
+              : '<span class="text-slate-600">—</span>';
+            const status = e.archived
+              ? '<span class="inline-flex items-center rounded-md border border-amber-500/35 bg-amber-500/15 px-2 py-0.5 text-[11px] font-medium text-amber-300">Archived</span>'
+              : tagBadgeHtml(e.tag || 'entry');
+
+            return `
+              <tr class="border-b border-slate-800/70 hover:bg-slate-800/35 transition">
+                <td class="px-4 py-3 align-top">
+                  <a href="${escHtml(e.url)}" target="_blank" rel="noopener noreferrer" class="font-semibold text-white hover:text-sky-300 transition">
+                    ${escHtml(e.name)}
+                  </a>
+                  <div class="mt-0.5 font-mono text-[11px] text-slate-500">${escHtml(e.repo || e.url)}</div>
+                </td>
+                <td class="px-4 py-3 align-top text-xs text-slate-300">${escHtml(e.author)}</td>
+                <td class="px-4 py-3 align-top text-xs text-slate-400 max-w-[180px]">${escHtml(e.section)}</td>
+                <td class="px-4 py-3 align-top text-right font-mono text-xs text-amber-300 whitespace-nowrap">
+                  ${e.stars != null ? `★ ${Number(e.stars).toLocaleString('en-US')}` : '—'}
+                </td>
+                <td class="px-4 py-3 align-top font-mono text-xs text-slate-400 whitespace-nowrap">${escHtml(e.license || '—')}</td>
+                <td class="px-4 py-3 align-top">
+                  <div class="flex flex-wrap gap-1">${ships || '<span class="text-xs text-slate-600">No manifest</span>'}</div>
+                </td>
+                <td class="px-4 py-3 align-top">${mcpBadge}</td>
+                <td class="px-4 py-3 align-top">${status}</td>
+                <td class="px-4 py-3 align-top text-right whitespace-nowrap">
+                  <a href="${escHtml(e.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-lg border border-slate-700 px-2.5 py-1 text-xs text-slate-300 hover:border-sky-500/50 hover:text-white">
+                    Repo ↗
+                  </a>
+                </td>
+              </tr>`;
+          }).join('');
+
+          container.innerHTML = `
+            <div class="overflow-x-auto rounded-2xl border border-slate-800 bg-surface-900/85">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-slate-800 bg-surface-950/70 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                    <th class="px-4 py-3">Entry</th>
+                    <th class="px-4 py-3">Author</th>
+                    <th class="px-4 py-3">Section</th>
+                    <th class="px-4 py-3 text-right">Stars</th>
+                    <th class="px-4 py-3">License</th>
+                    <th class="px-4 py-3">Manifests</th>
+                    <th class="px-4 py-3">MCP</th>
+                    <th class="px-4 py-3">Status</th>
+                    <th class="px-4 py-3 text-right">Link</th>
+                  </tr>
+                </thead>
+                <tbody>${rows}</tbody>
+              </table>
+            </div>`;
+          return;
+        }
+
+        const cards = list.map((e) => {
+          const desc = (e.description && e.description.en) || '';
+          const ships = (e.ships || []).map(manifestBadgeHtml).join('');
+          const starsText = e.stars != null ? Number(e.stars).toLocaleString('en-US') : '—';
+
+          return `
+            <article class="group flex flex-col justify-between rounded-2xl border border-slate-800 bg-surface-900/85 p-5 transition hover:border-sky-500/40 hover:bg-surface-850/90">
+              <div>
+                <div class="flex items-start justify-between gap-3">
+                  <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <a href="${escHtml(e.url)}" target="_blank" rel="noopener noreferrer" class="truncate text-base font-semibold text-white group-hover:text-sky-300 transition">
+                        ${escHtml(e.name)}
+                      </a>
+                      ${e.archived ? '<span class="rounded-full border border-amber-500/40 bg-amber-500/15 px-2 py-0.5 text-[11px] font-medium text-amber-300">Archived</span>' : ''}
+                    </div>
+                    <div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-slate-400">
+                      <span>by <span class="text-slate-200">${escHtml(e.author)}</span></span>
+                      ${e.repo ? `<span class="text-slate-600">·</span><span class="font-mono text-[11px] text-slate-500 truncate">${escHtml(e.repo)}</span>` : ''}
+                    </div>
+                  </div>
+                  <div class="shrink-0 rounded-lg border border-amber-500/25 bg-amber-500/10 px-2.5 py-1 font-mono text-xs font-semibold text-amber-300" title="GitHub Stars">
+                    ★ ${starsText}
+                  </div>
+                </div>
+
+                <p class="mt-3 text-xs leading-relaxed text-slate-300 line-clamp-3">
+                  ${escHtml(desc)}
+                </p>
+              </div>
+
+              <div class="mt-4 space-y-3 pt-3 border-t border-slate-800/80">
+                <div class="flex flex-wrap gap-1.5">
+                  ${ships}
+                  ${e.mcp_component ? '<span class="inline-flex items-center rounded-md border border-violet-500/35 bg-violet-500/15 px-2 py-0.5 font-mono text-[11px] text-violet-300">MCP</span>' : ''}
+                  ${e.skills ? `<span class="inline-flex items-center rounded-md border border-slate-700 bg-surface-950 px-2 py-0.5 font-mono text-[11px] text-slate-300">${e.skills} skill${e.skills === 1 ? '' : 's'}</span>` : ''}
+                </div>
+
+                <div class="flex items-center justify-between gap-2 text-[11px] text-slate-400">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    ${tagBadgeHtml(e.tag || 'entry')}
+                    ${e.license ? `<span class="rounded border border-slate-800 bg-surface-950 px-2 py-0.5 font-mono text-slate-400">${escHtml(e.license)}</span>` : ''}
+                    ${e.marketplace_pinned_ref ? `<span class="rounded border border-slate-800 bg-surface-950 px-2 py-0.5 font-mono text-slate-500" title="Pinned marketplace commit">pin:${escHtml(e.marketplace_pinned_ref.slice(0, 7))}</span>` : ''}
+                  </div>
+                  <a href="${escHtml(e.url)}" target="_blank" rel="noopener noreferrer" class="shrink-0 font-medium text-sky-400 hover:text-sky-300">
+                    GitHub ↗
+                  </a>
+                </div>
+              </div>
+            </article>`;
+        }).join('');
+
+        container.innerHTML = `<div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">${cards}</div>`;
+      }
+
+      /* ---------------- Filter/Sort Event Bindings ---------------- */
+      document.getElementById('search-input')?.addEventListener('input', (ev) => {
+        state.search = ev.target.value;
+        renderRegistry();
+      });
+
+      document.getElementById('section-select')?.addEventListener('change', (ev) => {
+        state.section = ev.target.value;
+        renderRegistry();
+      });
+
+      document.getElementById('sort-select')?.addEventListener('change', (ev) => {
+        state.sort = ev.target.value;
+        renderRegistry();
+      });
+
+      document.getElementById('filter-chips')?.addEventListener('click', (ev) => {
+        const btn = ev.target.closest('.chip-btn');
+        if (!btn) return;
+        state.filter = btn.dataset.filter;
+        for (const chip of document.querySelectorAll('.chip-btn')) {
+          const active = chip.dataset.filter === state.filter;
+          chip.classList.toggle('border-sky-500/50', active);
+          chip.classList.toggle('bg-sky-500/15', active);
+          chip.classList.toggle('text-sky-200', active);
+          chip.classList.toggle('border-slate-700', !active);
+          chip.classList.toggle('bg-surface-950', !active);
+          chip.classList.toggle('text-slate-300', !active);
+        }
+        renderRegistry();
+      });
+
+      document.getElementById('view-cards-btn')?.addEventListener('click', () => {
+        state.viewMode = 'cards';
+        document.getElementById('view-cards-btn')?.classList.add('bg-sky-500/20', 'text-sky-300');
+        document.getElementById('view-cards-btn')?.classList.remove('text-slate-400');
+        document.getElementById('view-table-btn')?.classList.remove('bg-sky-500/20', 'text-sky-300');
+        document.getElementById('view-table-btn')?.classList.add('text-slate-400');
+        renderRegistry();
+      });
+
+      document.getElementById('view-table-btn')?.addEventListener('click', () => {
+        state.viewMode = 'table';
+        document.getElementById('view-table-btn')?.classList.add('bg-sky-500/20', 'text-sky-300');
+        document.getElementById('view-table-btn')?.classList.remove('text-slate-400');
+        document.getElementById('view-cards-btn')?.classList.remove('bg-sky-500/20', 'text-sky-300');
+        document.getElementById('view-cards-btn')?.classList.add('text-slate-400');
+        renderRegistry();
+      });
+
+      document.getElementById('reset-filters-btn')?.addEventListener('click', () => {
+        state.search = '';
+        state.section = 'all';
+        state.filter = 'all';
+        const searchEl = document.getElementById('search-input');
+        const sectionEl = document.getElementById('section-select');
+        if (searchEl) searchEl.value = '';
+        if (sectionEl) sectionEl.value = 'all';
+        for (const chip of document.querySelectorAll('.chip-btn')) {
+          const active = chip.dataset.filter === 'all';
+          chip.classList.toggle('border-sky-500/50', active);
+          chip.classList.toggle('bg-sky-500/15', active);
+          chip.classList.toggle('text-sky-200', active);
+          chip.classList.toggle('border-slate-700', !active);
+          chip.classList.toggle('bg-surface-950', !active);
+          chip.classList.toggle('text-slate-300', !active);
+        }
+        renderRegistry();
+      });
+
+      /* ---------------- Audit: Link Report ---------------- */
+      function renderLinkReport(report) {
+        const counts = (report && report.counts) || { alive: 0, confirmed: 0, challenged: 0, broken: 0 };
+        const checked = report && typeof report.checked === 'number'
+          ? report.checked
+          : counts.alive + counts.confirmed + counts.challenged + counts.broken;
+
+        document.getElementById('link-total-pill').textContent = `${checked} checked`;
+        document.getElementById('bucket-alive').textContent = String(counts.alive ?? 0);
+        document.getElementById('bucket-confirmed').textContent = String(counts.confirmed ?? 0);
+        document.getElementById('bucket-challenged').textContent = String(counts.challenged ?? 0);
+        document.getElementById('bucket-broken').textContent = String(counts.broken ?? 0);
+
+        const bar = document.getElementById('link-progress-bar');
+        if (bar && checked > 0) {
+          const pct = (v) => `${((v / checked) * 100).toFixed(1)}%`;
+          bar.children[0].style.width = pct(counts.alive || 0);
+          bar.children[1].style.width = pct(counts.confirmed || 0);
+          bar.children[2].style.width = pct(counts.challenged || 0);
+          bar.children[3].style.width = pct(counts.broken || 0);
+        }
+
+        const details = document.getElementById('link-report-details');
+        if (!details) return;
+        if (checked === 0) {
+          details.innerHTML = `
+            <div class="rounded-xl border border-slate-800 bg-surface-950/70 p-3 text-slate-400">
+              <code>link-report.json</code> currently records <strong>0</strong> links checked (no external markdown links were extracted from <code>README.md</code> on the last sweep). Run <code>node .github/scripts/check-links.mjs README.md</code> to refresh.
+            </div>`;
+          return;
+        }
+
+        const sections = [];
+        for (const [label, arr, color] of [
+          ['Confirmed', report.confirmed || [], 'text-sky-300'],
+          ['Challenged', report.challenged || [], 'text-amber-300'],
+          ['Broken', report.broken || [], 'text-rose-300'],
+        ]) {
+          if (!arr.length) continue;
+          const items = arr.map((r) => `<li class="font-mono text-[11px]">${escHtml(r.url)} — ${escHtml(r.detail || '')}</li>`).join('');
+          sections.push(`<div class="mt-2"><div class="font-semibold ${color}">${label} (${arr.length})</div><ul class="mt-1 list-disc pl-4 space-y-0.5">${items}</ul></div>`);
+        }
+        details.innerHTML = sections.join('') || '<p class="text-emerald-300">All checked links resolved cleanly.</p>';
+      }
+
+      /* ---------------- Audit: Entry Health Markdown Renderer ---------------- */
+      function formatInlineMd(s) {
+        return escHtml(s)
+          .replace(/\*\*`([^`]+)`\*\*/g, '<strong class="text-white"><code class="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-xs text-sky-300">$1</code></strong>')
+          .replace(/\*\*([^*]+)\*\*/g, '<strong class="text-white font-semibold">$1</strong>')
+          .replace(/`([^`]+)`/g, '<code class="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-xs text-sky-300">$1</code>')
+          .replace(/\*([^*]+)\*/g, '<em class="text-slate-400">$1</em>');
+      }
+
+      function renderEntryHealth(md) {
+        const el = document.getElementById('entry-health-rendered');
+        if (!el) return;
+        const lines = md.split(/\r?\n/);
+        const sections = [];
+        let current = { title: '', badge: null, blocks: [], bullets: [] };
+
+        const flush = () => {
+          if (current.title || current.blocks.length || current.bullets.length) {
+            sections.push(current);
+          }
+          current = { title: '', badge: null, blocks: [], bullets: [] };
+        };
+
+        for (const raw of lines) {
+          const line = raw.trim();
+          if (!line || line === '---') continue;
+          if (line.startsWith('### ')) {
+            flush();
+            const heading = line.slice(4).trim();
+            let badge = 'border-slate-700 bg-slate-800 text-slate-300';
+            if (/^Gone/i.test(heading)) badge = 'border-rose-500/35 bg-rose-500/15 text-rose-300';
+            else if (/^Renamed/i.test(heading)) badge = 'border-amber-500/35 bg-amber-500/15 text-amber-300';
+            else if (/^Archived/i.test(heading)) badge = 'border-sky-500/35 bg-sky-500/15 text-sky-300';
+            current.title = heading;
+            current.badge = badge;
+          } else if (line.startsWith('- ')) {
+            current.bullets.push(line.slice(2).trim());
+          } else {
+            current.blocks.push(line);
+          }
+        }
+        flush();
+
+        el.innerHTML = sections.map((sec) => {
+          const body = sec.blocks.map((b) => `<p class="text-xs leading-relaxed text-slate-300">${formatInlineMd(b)}</p>`).join('');
+          const bullets = sec.bullets.length
+            ? `<ul class="mt-2.5 space-y-1.5">${sec.bullets.map((b) => `<li class="flex items-start gap-2 rounded-lg border border-slate-800/80 bg-surface-950/70 px-3 py-2 text-xs"><span class="mt-0.5 text-slate-500">•</span><span>${formatInlineMd(b)}</span></li>`).join('')}</ul>`
+            : '';
+
+          if (!sec.title) {
+            return `<div class="space-y-1.5">${body}${bullets}</div>`;
+          }
+          return `
+            <div class="rounded-xl border border-slate-800 bg-surface-950/60 p-4">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="rounded-full border px-2.5 py-0.5 text-xs font-semibold ${sec.badge}">${escHtml(sec.title)}</span>
+              </div>
+              ${body}
+              ${bullets}
+            </div>`;
+        }).join('');
+      }
+
+      /* ---------------- Audit: Repo ID Lookup ---------------- */
+      function renderRepoIds(query = '') {
+        const container = document.getElementById('repoid-results');
+        if (!container) return;
+        const all = Object.values(state.repoIds || {});
+        if (!all.length) {
+          container.innerHTML = '<div class="text-slate-500">No repo ID mappings loaded.</div>';
+          return;
+        }
+        const q = query.trim().toLowerCase();
+        const matches = all.filter((item) => {
+          if (!q) return true;
+          return String(item.full_name || '').toLowerCase().includes(q) || String(item.id || '').includes(q);
+        }).slice(0, 25);
+
+        if (!matches.length) {
+          container.innerHTML = '<div class="text-slate-500">No matching repository ID found.</div>';
+          return;
+        }
+
+        container.innerHTML = matches.map((item) => `
+          <div class="flex items-center justify-between gap-3 rounded-lg border border-slate-800/80 bg-surface-950 px-3 py-1.5">
+            <a href="https://github.com/${escHtml(item.full_name)}" target="_blank" rel="noopener noreferrer" class="truncate font-mono text-slate-200 hover:text-sky-300">
+              ${escHtml(item.full_name)}
+            </a>
+            <span class="shrink-0 rounded bg-violet-500/15 px-2 py-0.5 font-mono text-[11px] text-violet-300">
+              ID ${escHtml(item.id)}
+            </span>
+          </div>`).join('');
+      }
+
+      document.getElementById('repoid-search')?.addEventListener('input', (ev) => {
+        renderRepoIds(ev.target.value);
+      });
+
+      /* ---------------- Copy Buttons ---------------- */
+      function wireCopyButton(btnId, getText) {
+        const btn = document.getElementById(btnId);
+        if (!btn) return;
+        btn.addEventListener('click', async () => {
+          const text = getText();
+          if (!text) return;
+          const orig = btn.textContent;
+          try {
+            await navigator.clipboard.writeText(text);
+            btn.textContent = 'Copied!';
+          } catch {
+            btn.textContent = 'Copy failed';
+          }
+          setTimeout(() => { btn.textContent = orig; }, 1600);
+        });
+      }
+
+      wireCopyButton('copy-llms-btn', () => state.llmsText);
+      wireCopyButton('copy-plugins-btn', () => state.pluginsRawText);
+
+      /* ---------------- Bootstrap ---------------- */
+      async function init() {
+        const [
+          pluginsRes,
+          badgeEntriesRes,
+          badgeManifestsRes,
+          badgeCheckedRes,
+          llmsRes,
+          healthRes,
+          linkRes,
+          repoIdsRes,
+        ] = await Promise.all([
+          safeFetch('./plugins.json', 'json'),
+          safeFetch('./badges/entries.json', 'json'),
+          safeFetch('./badges/manifests.json', 'json'),
+          safeFetch('./badges/checked-at.json', 'json'),
+          safeFetch('./llms.txt', 'text'),
+          safeFetch('./entry-health-report.md', 'text'),
+          safeFetch('./link-report.json', 'json'),
+          safeFetch('./.github/data/repo-ids.json', 'json'),
+        ]);
+
+        // 1. plugins.json
+        if (pluginsRes.ok && pluginsRes.data && Array.isArray(pluginsRes.data.entries)) {
+          state.pluginsData = pluginsRes.data;
+          state.entries = pluginsRes.data.entries;
+          state.pluginsRawText = pluginsRes.raw;
+
+          const grokCount = state.entries.filter((e) => (e.ships || []).includes('.grok-plugin')).length;
+          const mcpCount = state.entries.filter((e) => e.mcp_component).length;
+          const openCount = state.entries.filter((e) => e.open_agent_plugins_schema).length;
+
+          document.getElementById('kpi-total').textContent = String(state.entries.length);
+          document.getElementById('kpi-grok').textContent = String(grokCount);
+          document.getElementById('kpi-mcp').textContent = String(mcpCount);
+          document.getElementById('kpi-open').textContent = String(openCount);
+
+          // Populate section select
+          const sections = [...new Set(state.entries.map((e) => e.section).filter(Boolean))];
+          const sel = document.getElementById('section-select');
+          if (sel) {
+            for (const sec of sections) {
+              const opt = document.createElement('option');
+              opt.value = sec;
+              opt.textContent = sec;
+              sel.appendChild(opt);
+            }
+          }
+
+          // Fallback badge values if badges/*.json unavailable
+          setBadge('badge-entries', String(state.entries.length));
+          setBadge('badge-manifests', `${grokCount}/${state.entries.length}`);
+
+          const metaLabel = document.getElementById('plugins-meta-label');
+          if (metaLabel) {
+            metaLabel.textContent = `${state.entries.length} entries · updated ${pluginsRes.data.updated || '—'}`;
+          }
+          const jsonPre = document.getElementById('plugins-json-content');
+          if (jsonPre) jsonPre.textContent = pluginsRes.raw;
+        } else {
+          showWarning(`Could not load <code>plugins.json</code> (${escHtml(pluginsRes.error || 'missing')}).`);
+          document.getElementById('plugins-json-content').textContent = 'plugins.json unavailable.';
+        }
+        renderRegistry();
+
+        // 2. badges/*.json
+        if (badgeEntriesRes.ok && badgeEntriesRes.data?.message) {
+          setBadge('badge-entries', badgeEntriesRes.data.message);
+        }
+        if (badgeManifestsRes.ok && badgeManifestsRes.data?.message) {
+          setBadge('badge-manifests', badgeManifestsRes.data.message);
+        }
+        if (badgeCheckedRes.ok && badgeCheckedRes.data?.message) {
+          setBadge('badge-checked', formatCheckedAt(badgeCheckedRes.data.message));
+        }
+
+        // 3. llms.txt
+        if (llmsRes.ok) {
+          state.llmsText = llmsRes.data;
+          document.getElementById('llms-content').textContent = llmsRes.data;
+        } else {
+          document.getElementById('llms-content').textContent = `Could not load llms.txt (${llmsRes.error}).`;
+        }
+
+        // 4. link-report.json
+        if (linkRes.ok) {
+          renderLinkReport(linkRes.data);
+        } else {
+          renderLinkReport({ checked: 0, counts: { alive: 0, confirmed: 0, challenged: 0, broken: 0 } });
+          showWarning(`Could not load <code>link-report.json</code> (${escHtml(linkRes.error || 'missing')}).`);
+        }
+
+        // 5. entry-health-report.md
+        if (healthRes.ok) {
+          renderEntryHealth(healthRes.data);
+        } else {
+          document.getElementById('entry-health-rendered').innerHTML = `<p class="text-xs text-slate-400">Could not load <code>entry-health-report.md</code> (${escHtml(healthRes.error)}).</p>`;
+        }
+
+        // 6. .github/data/repo-ids.json
+        if (repoIdsRes.ok && repoIdsRes.data?.ids) {
+          state.repoIds = repoIdsRes.data.ids;
+          const totalIds = Object.keys(state.repoIds).length;
+          document.getElementById('repoid-count-pill').textContent = `${totalIds} tracked IDs`;
+          renderRepoIds('');
+        } else {
+          document.getElementById('repoid-count-pill').textContent = 'unavailable';
+          renderRepoIds('');
+        }
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>

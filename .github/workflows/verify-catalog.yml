@@ -58,7 +58,7 @@ jobs:
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: node .github/scripts/resolve-names.mjs README.md CONTRIBUTING.md
+        run: node .github/scripts/resolve-names.mjs README.md plugins.json
 
       - name: Add the canonical-name result to the run summary
         # A silent clean run and a silent broken run look identical. The report always says how
@@ -84,7 +84,9 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add CATALOG.md catalog.csv plugins.json badges .github/data/first-seen.json .github/data/repo-ids.json README.md EVENTS.md
+          for f in CATALOG.md catalog.csv plugins.json badges .github/data/first-seen.json .github/data/repo-ids.json README.md EVENTS.md; do
+            [ -e "$f" ] && git add "$f"
+          done
           if git diff --cached --quiet; then
             echo "Nothing changed today."
             exit 0

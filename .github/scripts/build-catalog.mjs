@@ -33,8 +33,9 @@ const ROOT = path.resolve(process.argv[2] || '.');
 const TOKEN = process.env.GH_TOKEN || process.env.GITHUB_TOKEN;
 if (!TOKEN) { console.error('GH_TOKEN or GITHUB_TOKEN is required'); process.exit(1); }
 
-const OWNER = 'ZeroPointRepo';
-const REPO = 'awesome-grok-bot';
+const OWNER = 'palsulearavapsit';
+const REPO = 'pulsepoint';
+const SISTER_LIST = 'ZeroPointRepo/awesome-agent-plugins';
 const MARKETPLACE_REPO = 'xai-org/plugin-marketplace';
 const MARKETPLACE_MANIFEST = '.grok-plugin/marketplace.json';
 const OPEN_SCHEMA = 'agent-plugins.org';
@@ -91,24 +92,117 @@ const gh = async (p) => { const t = await getText('https://api.github.com' + p, 
 const slugOf = (url) => { const m = String(url || '').match(/^https?:\/\/(?:www\.)?github\.com\/([^/]+)\/([^/#?]+?)(?:\.git)?(?:[/#?].*)?$/i); return m ? `${m[1]}/${m[2]}` : null; };
 const pathOf = (url) => { const m = String(url || '').match(/^https?:\/\/(?:www\.)?github\.com\/[^/]+\/[^/]+\/tree\/[^/]+\/(.+?)\/?$/i); return m ? m[1] : ''; };
 
-/* ---------- 1. the curated entries, read between named markers ---------- */
-const readmePath = path.join(ROOT, 'README.md');
-const readme = fs.readFileSync(readmePath, 'utf8');
-const scoped = /<!-- catalog:start -->\n([\s\S]*?)<!-- catalog:end -->/.exec(readme);
-if (!scoped) { console.error('catalog markers missing from README.md; refusing to guess the catalog boundaries'); process.exit(1); }
-
-const ENTRY_RE = /^- \[([^\]]+)\]\(([^)]+)\) by \[([^\]]+)\]\(([^)]+)\) — (.+?) \*\*\[([a-z]+)\]\*\*\s*$/;
-const parsed = [];
-let section = '', subsection = '';
-for (const line of scoped[1].split('\n')) {
-  if (line.startsWith('#### ')) { subsection = line.slice(5).trim(); continue; }
-  if (line.startsWith('### ')) { section = line.slice(4).trim(); subsection = ''; continue; }
-  if (!line.startsWith('- [')) continue;
-  const m = ENTRY_RE.exec(line);
-  if (!m) { drop(`a bullet in "${section}" does not match the entry format: ${line.slice(0, 70)}`); continue; }
-  parsed.push({ name: m[1], url: m[2], author: m[3], authorUrl: m[4], description: m[5], tag: m[6], section, subsection });
+/* ---------- 1. the curated entries, read between named markers (or fallback to plugins.json / catalog.csv) ---------- */
+function parseCsvRows(text) {
+  const rows = [];
+  let row = [];
+  let cell = '';
+  let inQuotes = false;
+  for (let idx = 0; idx < text.length; idx++) {
+    const ch = text[idx];
+    if (inQuotes) {
+      if (ch === '"') {
+        if (text[idx + 1] === '"') { cell += '"'; idx++; }
+        else inQuotes = false;
+      } else {
+        cell += ch;
+      }
+    } else if (ch === '"') {
+      inQuotes = true;
+    } else if (ch === ',') {
+      row.push(cell);
+      cell = '';
+    } else if (ch === '\r') {
+      if (text[idx + 1] === '\n') idx++;
+      row.push(cell);
+      rows.push(row);
+      row = [];
+      cell = '';
+    } else if (ch === '\n') {
+      row.push(cell);
+      rows.push(row);
+      row = [];
+      cell = '';
+    } else {
+      cell += ch;
+    }
+  }
+  if (cell.length || row.length) { row.push(cell); rows.push(row); }
+  if (!rows.length) return [];
+  const header = rows[0];
+  return rows.slice(1).filter((r) => r.length > 1 || r[0]).map((r) => {
+    const obj = {};
+    for (let c = 0; c < header.length; c++) obj[header[c]] = r[c] ?? '';
+    return obj;
+  });
 }
-console.log(`${parsed.length} curated entries between the catalog markers`);
+
+const readmePath = path.join(ROOT, 'README.md');
+const readme = fs.existsSync(readmePath) ? fs.readFileSync(readmePath, 'utf8') : '';
+const scoped = /<!-- catalog:start -->\r?\n([\s\S]*?)<!-- catalog:end -->/.exec(readme);
+const parsed = [];
+
+if (scoped) {
+  const ENTRY_RE = /^- \[([^\]]+)\]\(([^)]+)\) by \[([^\]]+)\]\(([^)]+)\) — (.+?) \*\*\[([a-z]+)\]\*\*\s*$/;
+  let section = '', subsection = '';
+  for (const line of scoped[1].split(/\r?\n/)) {
+    if (line.startsWith('#### ')) { subsection = line.slice(5).trim(); continue; }
+    if (line.startsWith('### ')) { section = line.slice(4).trim(); subsection = ''; continue; }
+    if (!line.startsWith('- [')) continue;
+    const m = ENTRY_RE.exec(line);
+    if (!m) { drop(`a bullet in "${section}" does not match the entry format: ${line.slice(0, 70)}`); continue; }
+    parsed.push({ name: m[1], url: m[2], author: m[3], authorUrl: m[4], description: m[5], tag: m[6], section, subsection });
+  }
+  console.log(`${parsed.length} curated entries between the catalog markers`);
+} else {
+  const pluginsPath = path.join(ROOT, 'plugins.json');
+  const csvPath = path.join(ROOT, 'catalog.csv');
+  const csvRows = fs.existsSync(csvPath) ? parseCsvRows(fs.readFileSync(csvPath, 'utf8')) : [];
+  const csvByUrl = new Map(csvRows.map((r) => [r.url, r]));
+
+  if (fs.existsSync(pluginsPath)) {
+    let data = null;
+    try { data = JSON.parse(fs.readFileSync(pluginsPath, 'utf8')); } catch { /* handled below */ }
+    if (data && Array.isArray(data.entries)) {
+      for (const e of data.entries) {
+        const csv = csvByUrl.get(e.url);
+        const sec = csv ? csv.section : ((e.section || '').toLowerCase().includes('marketplace') ? 'Grok Bot plugins and MCP servers' : (e.section || ''));
+        const sub = csv ? csv.subsection : ((e.section || '').toLowerCase().includes('marketplace') ? e.section : '');
+        const desc = typeof e.description === 'string' ? e.description : (e.description && e.description.en) || '';
+        parsed.push({
+          name: e.name,
+          url: e.url,
+          author: e.author || '',
+          authorUrl: '',
+          description: desc,
+          tag: e.tag || '',
+          section: sec,
+          subsection: sub,
+        });
+      }
+      console.log(`${parsed.length} curated entries read from plugins.json (catalog markers absent from README.md)`);
+    }
+  } else if (csvRows.length) {
+    for (const r of csvRows) {
+      parsed.push({
+        name: r.name,
+        url: r.url,
+        author: r.author || '',
+        authorUrl: '',
+        description: r.description || '',
+        tag: r.tag || '',
+        section: r.section || '',
+        subsection: r.subsection || '',
+      });
+    }
+    console.log(`${parsed.length} curated entries read from catalog.csv (catalog markers absent from README.md)`);
+  }
+
+  if (!parsed.length) {
+    console.error('catalog markers missing from README.md and no fallback entries found in plugins.json or catalog.csv');
+    process.exit(1);
+  }
+}
 if (parsed.length < 10) { console.error('implausibly few entries parsed; refusing to write'); process.exit(1); }
 
 /* ---------- 2. the marketplace, at the commits xAI pins ---------- */
@@ -512,7 +606,7 @@ const promiseBlock = `**A curated, verified directory of ${entries.length} Grok 
 
 let crossrefBlock = null;
 {
-  const sis = await getText(`https://raw.githubusercontent.com/${OWNER}/awesome-agent-plugins/main/README.md`, GH, 2, 20000);
+  const sis = await getText(`https://raw.githubusercontent.com/${SISTER_LIST}/main/README.md`, GH, 2, 20000);
   const badgeN = sis && /badge\/plugins-(\d+)-/.exec(sis);
   const bulletN = sis ? (sis.match(/^- \[[^\]]+\]\([^)]+\) by \[/gm) || []).length : 0;
   const n = badgeN ? Number(badgeN[1]) : (bulletN >= 10 ? bulletN : null);
@@ -520,7 +614,7 @@ let crossrefBlock = null;
     crossrefBlock = [
       'If Grok Bot\'s plugin ecosystem moves onto the open standard, those plugins will be interoperable with every',
       'other launch client. Track that standard at our sister list:',
-      `**[ZeroPointRepo/awesome-agent-plugins](https://github.com/${OWNER}/awesome-agent-plugins)** — ${n} verified`,
+      `**[${SISTER_LIST}](https://github.com/${SISTER_LIST})** — ${n} verified`,
       'Agent Plugins across ChatGPT, Codex, Cursor, GitHub Copilot, Kiro and VS Code.',
     ].join('\n');
   } else {
@@ -545,13 +639,14 @@ let ecosystemBlock = null;
   } else console.log('  WARN: an ecosystem star figure did not resolve; that block is left untouched');
 }
 
-{
-  let r = fs.readFileSync(readmePath, 'utf8');
+if (fs.existsSync(readmePath)) {
+  const orig = fs.readFileSync(readmePath, 'utf8');
+  let r = orig;
   /* The indent in front of the start marker is preserved on the end marker, so a block nested
      inside a list item does not lose its alignment a little more on every run. */
   const between = (name, body) => {
     if (body == null) return;
-    const re = new RegExp(`^([ \\t]*)(<!-- ${name}:start -->\\n)[\\s\\S]*?([ \\t]*)(<!-- ${name}:end -->)`, 'm');
+    const re = new RegExp(`^([ \\t]*)(<!-- ${name}:start -->\\r?\\n)[\\s\\S]*?([ \\t]*)(<!-- ${name}:end -->)`, 'm');
     if (!re.test(r)) { console.log(`  WARN: ${name} markers missing from README, block not refreshed`); return; }
     r = r.replace(re, (_m, indent, start) => `${indent}${start}${body}\n${indent}${'<!-- ' + name + ':end -->'}`);
   };
@@ -561,7 +656,7 @@ let ecosystemBlock = null;
   between('convergence', convergenceBlock.split('\n').map((l) => '   ' + l).join('\n'));
   between('crossref', crossrefBlock);
   between('ecosystem', ecosystemBlock);
-  fs.writeFileSync(readmePath, r);
+  if (r !== orig) fs.writeFileSync(readmePath, r);
 }
 
 console.log(`\nWrote CATALOG.md (${entries.length}), catalog.csv, plugins.json, 3 badges, first-seen ledger.`);

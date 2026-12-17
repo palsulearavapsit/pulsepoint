@@ -96,7 +96,7 @@ function localParts(iso) {
 }
 
 /* ---------- read the anchors ---------- */
-if (!fs.existsSync(EVENTS)) { console.error('EVENTS.md is missing; nothing to refresh'); process.exit(1); }
+if (!fs.existsSync(EVENTS)) { console.log('EVENTS.md is missing; skipping events refresh.'); process.exit(0); }
 const src = fs.readFileSync(EVENTS, 'utf8');
 const slugs = [...src.matchAll(/<!--\s*event:\s*([A-Za-z0-9_-]+)\s*-->/g)].map((m) => m[1]);
 if (!slugs.length) { console.error('EVENTS.md carries no <!-- event: slug --> anchors'); process.exit(1); }

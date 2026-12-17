@@ -50,7 +50,7 @@ jobs:
         id: check
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: node .github/scripts/entry-health.mjs README.md CONTRIBUTING.md
+        run: node .github/scripts/entry-health.mjs README.md plugins.json
 
       - name: Add result to the run summary
         if: always()

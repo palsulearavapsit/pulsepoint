@@ -1,9 +1,9 @@
 {
   "name": "awesome-grok-bot",
-  "url": "https://github.com/ZeroPointRepo/awesome-grok-bot",
-  "source": "https://raw.githubusercontent.com/ZeroPointRepo/awesome-grok-bot/main/plugins.json",
+  "url": "https://github.com/palsulearavapsit/pulsepoint",
+  "source": "https://raw.githubusercontent.com/palsulearavapsit/pulsepoint/main/plugins.json",
   "updated": "2026-10-04",
-  "count": 63,
+  "count": 60,
   "entries": [
     {
       "name": "grok-bot-info",
@@ -628,11 +628,11 @@
       "author": "Tavily",
       "tag": "production",
       "description": {
-        "en": "web search, content extraction, crawling and deep research over a hosted MCP server with OAuth."
+        "en": "web search, content extraction, crawling and deep research over a hosted MCP server with OAuth. Archived upstream (last push 2026-11-10) and read-only."
       },
       "stars": 3,
       "license": "MIT",
-      "archived": false,
+      "archived": true,
       "added": "2026-08-31",
       "ships": [
         ".grok-plugin"
@@ -867,28 +867,6 @@
       "marketplace_pinned_ref": null
     },
     {
-      "name": "grok-bot-super",
-      "section": "Grok Bot skills",
-      "url": "https://github.com/AgentMindCloud/grok-bot-super",
-      "repo": "AgentMindCloud/grok-bot-super",
-      "author": "AgentMindCloud",
-      "tag": "beta",
-      "description": {
-        "en": "community skill library (daily standup, email triage, meeting-to-actions, research brief, weekly review, X-thread builder). Archived upstream on 2026-08-17 and no longer maintained; the skills still work, but nothing here will be fixed."
-      },
-      "stars": 1,
-      "license": "MIT",
-      "archived": true,
-      "added": "2026-08-31",
-      "ships": [
-        "skills only"
-      ],
-      "skills": 9,
-      "mcp_component": false,
-      "open_agent_plugins_schema": false,
-      "marketplace_pinned_ref": null
-    },
-    {
       "name": "grok-bot-templates",
       "section": "Grok Bot skills",
       "url": "https://github.com/cobusgreyling/grok-bot-templates",
@@ -1043,28 +1021,6 @@
       "marketplace_pinned_ref": null
     },
     {
-      "name": "werewolf-gamemaster",
-      "section": "Grok Bot skills",
-      "url": "https://github.com/Heyvhuang/werewolf-gamemaster",
-      "repo": "Heyvhuang/werewolf-gamemaster",
-      "author": "Heyvhuang",
-      "tag": "experimental",
-      "description": {
-        "en": "one Bot runs a stateful game of Werewolf: roles and night actions stay in 1:1 chats, turn tokens stop out-of-order replies."
-      },
-      "stars": 1,
-      "license": "MIT",
-      "archived": false,
-      "added": "2026-08-31",
-      "ships": [
-        "skills only"
-      ],
-      "skills": 1,
-      "mcp_component": false,
-      "open_agent_plugins_schema": false,
-      "marketplace_pinned_ref": null
-    },
-    {
       "name": "foreman",
       "section": "Self-hosted Grok Bot alternatives, runtimes and bridges",
       "url": "https://github.com/Archive228/foreman",
@@ -1142,26 +1098,6 @@
       },
       "stars": 7,
       "license": null,
-      "archived": false,
-      "added": "2026-08-31",
-      "ships": [],
-      "skills": 0,
-      "mcp_component": false,
-      "open_agent_plugins_schema": false,
-      "marketplace_pinned_ref": null
-    },
-    {
-      "name": "grok-bot-for-linux-and-android",
-      "section": "Self-hosted Grok Bot alternatives, runtimes and bridges",
-      "url": "https://github.com/1nc0gn30/grok-bot-for-linux-and-android",
-      "repo": "1nc0gn30/grok-bot-for-linux-and-android",
-      "author": "1nc0gn30",
-      "tag": "experimental",
-      "description": {
-        "en": "unofficial client covering the two seats xAI does not ship, with a workspace on your own machine and LAN phone pairing."
-      },
-      "stars": 2,
-      "license": "MIT",
       "archived": false,
       "added": "2026-08-31",
       "ships": [],
@@ -1335,10 +1271,10 @@
       "marketplace_pinned_ref": null
     },
     {
-      "name": "OpenGrokBot",
+      "name": "OpenSuperBot",
       "section": "Self-hosted Grok Bot alternatives, runtimes and bridges",
-      "url": "https://github.com/wolfqing/OpenGrokBot",
-      "repo": "wolfqing/OpenGrokBot",
+      "url": "https://github.com/wolfqing/OpenSuperBot",
+      "repo": "wolfqing/OpenSuperBot",
       "author": "wolfqing",
       "tag": "beta",
       "description": {
