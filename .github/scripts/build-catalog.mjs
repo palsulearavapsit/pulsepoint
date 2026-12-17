@@ -6,7 +6,7 @@
  * else — stars, licences, which manifest formats an entry actually ships, every number on the
  * page — is derived here from the live repositories and rewritten on each run.
  *
- * Writes: CATALOG.md, catalog.csv, plugins.json, badges/*.json, .github/data/first-seen.json,
+ * Writes: CATALOG.md, catalog.csv, plugins.json, llms.txt, badges/*.json, .github/data/first-seen.json,
  *         and the number-bearing blocks in README.md.
  *
  * MARKER-SCOPED, DELIBERATELY. Blocks are located by name (`<!-- coverage:start -->`), never by
@@ -561,6 +561,54 @@ fs.writeFileSync(path.join(ROOT, 'plugins.json'), JSON.stringify({
   })),
 }, null, 2) + '\n');
 
+/* ---------- llms.txt ---------- */
+{
+  const repoUrl = `https://github.com/${OWNER}/${REPO}`;
+  const rawBase = `https://raw.githubusercontent.com/${OWNER}/${REPO}/main`;
+  const grouped = new Map();
+  for (const e of entries) {
+    const sec = e.subsection || e.section || 'Other';
+    if (!grouped.has(sec)) grouped.set(sec, []);
+    grouped.get(sec).push(e);
+  }
+  const llms = [
+    '# PulsePoint',
+    '',
+    'What PulsePoint Is',
+    `- A curated, self-updating directory of ${entries.length} skills, plugins, MCP servers, and self-hosted alternatives for Grok Bot.`,
+    `- Repository: ${repoUrl}`,
+    `- Structured JSON: ${rawBase}/plugins.json`,
+    `- Structured CSV: ${rawBase}/catalog.csv`,
+    `- This guide: ${rawBase}/llms.txt`,
+    `- Stats (${today}): ${entries.length} entries | ${grokManifest} .grok-plugin | ${mcpCount} MCP servers | ${openCount} open agent-plugins.org schema`,
+    '',
+    'How PulsePoint Verifies Plugins',
+    '- Re-resolves every linked repository by immutable GitHub repository ID (.github/data/repo-ids.json) to prevent rename/transfer hijacks, and audits 404s and archives weekly.',
+    '- Reads each repository file tree directly (or pinned marketplace SHA) to detect manifests instead of guessing.',
+    '- Primary-source catalog check only, not a security audit; installed plugins run with the user\'s own permissions.',
+    '',
+    'How Grok Bot Uses It',
+    '- Fetch plugins.json or catalog.csv for full machine-readable metadata, or use the compact index below.',
+    '- Take install and configuration commands verbatim without inventing authors, pricing, or commands.',
+    '- Always ask the user for permission before installing any plugin or sharing credentials.',
+    '',
+    'Indexed Entries',
+  ];
+  for (const [sec, items] of grouped) {
+    llms.push('');
+    llms.push(`## ${sec} (${items.length})`);
+    for (const e of items) {
+      const shipsList = e.known ? manifestsOf(e) : ['Not established'];
+      if (e.known && e.mcp && !shipsList.includes('MCP only')) shipsList.push('MCP');
+      const summary = shipsList.length ? shipsList.join(', ') : 'No manifest';
+      const archivedTag = e.archived ? ' [archived]' : '';
+      const shortDesc = String(e.description || '').replace(/\s+/g, ' ').trim();
+      llms.push(`- ${e.name}${archivedTag} (${e.url}) by ${e.author} — ${shortDesc} [${summary}]`);
+    }
+  }
+  fs.writeFileSync(path.join(ROOT, 'llms.txt'), llms.join('\n') + '\n');
+}
+
 /* ---------- badges ---------- */
 const badge = (label, message, color) => JSON.stringify({ schemaVersion: 1, label, message, color }, null, 2) + '\n';
 fs.mkdirSync(path.join(ROOT, 'badges'), { recursive: true });
@@ -659,7 +707,7 @@ if (fs.existsSync(readmePath)) {
   if (r !== orig) fs.writeFileSync(readmePath, r);
 }
 
-console.log(`\nWrote CATALOG.md (${entries.length}), catalog.csv, plugins.json, 3 badges, first-seen ledger.`);
+console.log(`\nWrote CATALOG.md (${entries.length}), catalog.csv, plugins.json, llms.txt, 3 badges, first-seen ledger.`);
 console.log(`Ships: ${grokManifest} .grok-plugin, ${shipCount('cursor')} .cursor-plugin, ${shipCount('claude')} .claude-plugin, ${openCount}/${openKnown.length} open plugin.json, ${mcpCount}/${mcpKnown.length} MCP, ${skillsOnly} skills-only, ${unknown} not established, ${fieldUnknown} manifest-only.`);
 console.log(`Marketplace: ${vendorCount} vendor plugins, ${vendorOpenConsumed} carrying the open $schema in the CONSUMED manifest, ${vendorOpenAnywhere} carrying it anywhere in the pinned tree (${vendorOpenNames.join(', ') || 'none'}).`);
 console.log(drops.length ? `${drops.length} drop(s) this run, listed above.` : 'No drops this run.');

@@ -2,15 +2,15 @@
 
 **A self-verifying Grok Bot skill & plugin registry with automated health checks and LLM-ready manifests.**
 
-PulsePoint curates, validates, and indexes production-ready Grok Bot skills, MCP servers, and workflow plugins into structured, machine-readable formats (`CATALOG.md`, `catalog.csv`, and `plugins.json`), alongside an LLM routing guide (`llms.txt`)—backed by automated Node.js pipelines that continuously verify link liveness and repository health.
+PulsePoint curates, validates, and indexes production-ready Grok Bot skills, MCP servers, and workflow plugins into structured, machine-readable formats (`CATALOG.md`, `catalog.csv`, `plugins.json`, and `llms.txt`)—backed by automated Node.js pipelines that continuously verify link liveness and repository health.
 
 ---
 
 ## Key Features
 
-- **Automated Catalog & Manifest Builder (`.github/scripts/build-catalog.mjs`):** Compiles curated entries (from `README.md` catalog markers when present, or `plugins.json`/`catalog.csv`) into `CATALOG.md`, `catalog.csv`, `plugins.json`, `badges/*.json`, `.github/data/first-seen.json`, and marker-scoped `README.md` blocks so Grok Bot agents can discover and load verified skills dynamically.
+- **Automated Catalog & Manifest Builder (`.github/scripts/build-catalog.mjs`):** Compiles curated entries (from `README.md` catalog markers when present, or `plugins.json`/`catalog.csv`) into `CATALOG.md`, `catalog.csv`, `plugins.json`, `llms.txt`, `badges/*.json`, `.github/data/first-seen.json`, and marker-scoped `README.md` blocks so Grok Bot agents can discover and load verified skills dynamically.
 - **Continuous Link & Entry Health Audits (`entry-health.mjs` & `check-links.mjs`):** Runs scheduled validation workflows to catch dead links, stale repositories, and broken manifests, outputting live status badges (`badges/`).
-- **LLM-Native Discovery (`llms.txt`):** Exposes a clean, token-efficient routing guide tailored for direct ingestion by Grok Bot and autonomous agent workflows.
+- **LLM-Native Discovery (`llms.txt`):** Auto-generated, token-efficient routing guide and grouped entry index tailored for direct ingestion by Grok Bot and autonomous agent workflows.
 - **Structured Contribution & PR Validation (`.github/workflows/pr-validate.yml`):** Enforces schema and metadata checks automatically on every new skill submission.
 
 ---
@@ -66,7 +66,7 @@ Additional flags: `--skip-server` (run only the Node.js scripts and exit), `--po
 git clone https://github.com/palsulearavapsit/pulsepoint.git
 cd pulsepoint
 
-# 2. Rebuild CATALOG.md, catalog.csv, plugins.json, badges/*.json, and .github/data/first-seen.json
+# 2. Rebuild CATALOG.md, catalog.csv, plugins.json, llms.txt, badges/*.json, and .github/data/first-seen.json
 GH_TOKEN=your_token node .github/scripts/build-catalog.mjs .
 
 # 3. Verify external links and repository health

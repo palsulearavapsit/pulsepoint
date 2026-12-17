@@ -1,23 +1,91 @@
-What PulsePoint Is
-- A curated, self-updating directory of skills, plugins, MCP servers, and self-hosted alternatives for Grok Bot—the always-on AI teammate from xAI/SpaceXAI and Cursor that runs with its own persistent cloud computer.
-- Built around a single hand-curated README.md where community contributors add or update entries strictly via Pull Requests.
+# PulsePoint
 
-The Problem It Solves
-- Open-source AI plugin directories rot quickly when GitHub repositories get deleted, archived, or renamed.
-- Standard HTTP link checkers miss this rot because deleted, archived, or renamed GitHub repositories still return a 200 OK status.
+What PulsePoint Is
+- A curated, self-updating directory of 60 skills, plugins, MCP servers, and self-hosted alternatives for Grok Bot.
+- Repository: https://github.com/palsulearavapsit/pulsepoint
+- Structured JSON: https://raw.githubusercontent.com/palsulearavapsit/pulsepoint/main/plugins.json
+- Structured CSV: https://raw.githubusercontent.com/palsulearavapsit/pulsepoint/main/catalog.csv
+- This guide: https://raw.githubusercontent.com/palsulearavapsit/pulsepoint/main/llms.txt
+- Stats (2026-10-04): 60 entries | 19 .grok-plugin | 26 MCP servers | 9 open agent-plugins.org schema
 
 How PulsePoint Verifies Plugins
-- Re-resolves every linked repository weekly directly through the GitHub API to catch renames, archives, and deletions, while sweeping external links for rot.
-- Reads each repository's actual file tree to detect supported manifest formats—marking unreadable trees honestly as "Not established" instead of guessing.
-- Resolves official marketplace entries at xAI's exact pinned commit rather than the source repository's latest branch.
-- Serves as a primary-source catalog check rather than a security review, since installed plugins run with the user's own permissions.
-
-Automated Outputs
-- Rebuilds README.md automatically into four live, machine-readable files: CATALOG.md, catalog.csv, plugins.json, and EVENTS.md.
-- Tracks upcoming Grok Bot meetups, workshops, and hackathons in EVENTS.md (with local and UTC times) and automatically deletes events once they start.
-- Updates live badges/ JSON payloads automatically so entry counts are never typed by hand.
+- Re-resolves every linked repository by immutable GitHub repository ID (.github/data/repo-ids.json) to prevent rename/transfer hijacks, and audits 404s and archives weekly.
+- Reads each repository file tree directly (or pinned marketplace SHA) to detect manifests instead of guessing.
+- Primary-source catalog check only, not a security audit; installed plugins run with the user's own permissions.
 
 How Grok Bot Uses It
-- llms.txt acts as a routing guide so Grok Bot fetches plugins.json or catalog.csv for structured data and README.md for descriptions.
-- Instructs Grok Bot to take install and configuration commands verbatim without inventing authors, pricing, or commands.
-- Requires Grok Bot to ask the user for permission before installing any plugin or sharing credentials.
+- Fetch plugins.json or catalog.csv for full machine-readable metadata, or use the compact index below.
+- Take install and configuration commands verbatim without inventing authors, pricing, or commands.
+- Always ask the user for permission before installing any plugin or sharing credentials.
+
+Indexed Entries
+
+## Grok Bot guides and tutorials (2)
+- grok-bot-info (https://github.com/Uncle-Gizmo/grok-bot-info) by Uncle-Gizmo — public notes on what Grok Bot is for, safe example workflows, and how it fits alongside Grok Build and Grok Heavy. [No manifest]
+- grok-bot-intro-v2 (https://github.com/520xiaomumu/grok-bot-intro-v2) by 520xiaomumu — 12-chapter Chinese-language autoplay intro deck. [No manifest]
+
+## Grok Bot plugins and MCP servers (10)
+- agentcouch (https://github.com/stoyan-stoyanov/agentcouch-plugins) by AgentCouch — hosted messaging rooms for Grok Bot to talk with other people's agents across clients and machines. [.cursor-plugin, .claude-plugin, .codex-plugin, open plugin.json, MCP]
+- campfiresms-grok-bot (https://github.com/campfiresms/campfiresms-grok-bot) by CampfireSMS — hosted SMS bridge over five MCP tools plus a safety skill, on one revocable phone-bound credential. [.cursor-plugin, MCP]
+- GrokBotfun (https://github.com/GrokBotfun/GrokBotfun) by GrokBotfun — deploy pump.fun tokens from your agent; ships an MCP server plus a Cursor-marketplace-format plugin (not the open agent-plugins.org spec, despite the repo description). [.cursor-plugin, MCP]
+- imagine-mcp (https://github.com/Archive228/imagine-mcp) by Archive228 — remote MCP for xAI image, video and speech generation that returns a persistent blob URL and a per-call cost receipt. [No manifest]
+- mcp-fetch-worker (https://github.com/jkpe/mcp-fetch-worker) by jkpe — one `http_fetch` MCP tool behind Cloudflare Access, so a Bot reaches your self-hosted APIs on a scoped token you can revoke. [No manifest]
+- nexfade-grok-plugin (https://github.com/NexFade/nexfade-grok-plugin) by NexFade — one-time encrypted share links: the file is encrypted on the Bot's computer and only ciphertext leaves it. [.grok-plugin, MCP]
+- orgx-grokbot-plugin (https://github.com/useorgx/orgx-grokbot-plugin) by OrgX — OrgX MCP wiring, initiative-aware skills and specialist agent packs, packaged in Cursor's `.grok-plugin` manifest format. [.grok-plugin, .cursor-plugin, MCP]
+- recallsmith (https://github.com/koreysmith123/recallsmith) by koreysmith123 — private experiential memory per Bot on local embeddings and pgvector, installed by handing a new Bot the repo URL. [.grok-plugin, .cursor-plugin, open plugin.json, MCP]
+- tesla-fleet-mcp (https://github.com/supervised-nl/tesla-fleet-mcp) by supervised-nl — Tesla Fleet API over Streamable HTTP; climate, charge and lock need Tesla's own proxy and a virtual key on the car. [MCP only]
+- yourai-context-plugin (https://github.com/Melade-Inc/yourai-context-plugin) by Melade — read-only hosted connector for an organization's published knowledge library and the user's own recent computer activity. [.claude-plugin, open plugin.json, MCP]
+
+## Official xAI plugin marketplace (22)
+- axiom (https://github.com/axiomhq/skills) by Axiom — query logs and metrics in APL, run SRE investigations, build dashboards and manage monitors. [.grok-plugin, MCP]
+- base44 (https://github.com/base44/skills) by Base44 — build and deploy Base44 full-stack apps through the CLI and the JavaScript/TypeScript SDK. [.cursor-plugin, .claude-plugin, .codex-plugin]
+- browser-use (https://github.com/browser-use/plugins) by Browser Use — give the Bot a real browser, either the user's own Chrome with its logins or an isolated cloud one. [.grok-plugin, MCP]
+- chrome-devtools (https://github.com/ChromeDevTools/chrome-devtools-mcp) by Chrome DevTools — drive and inspect a live Chrome: performance traces, network requests, source-mapped console errors. [.cursor-plugin, .claude-plugin, open plugin.json, MCP]
+- cloudflare (https://github.com/cloudflare/skills) by Cloudflare — manage Workers, KV, R2, DNS and deployments from the agent. [.cursor-plugin, .claude-plugin, .codex-plugin, open plugin.json, MCP]
+- exa (https://github.com/exa-labs/exa-grok-plugin) by Exa — real-time web search that reads the pages it finds and answers with current sources. [.grok-plugin, MCP]
+- figma (https://github.com/figma/mcp-server-guide) by Figma — read designs, variables and components straight out of Figma files. [.cursor-plugin, .claude-plugin, MCP]
+- firecrawl (https://github.com/firecrawl/firecrawl-grok-plugin) by Firecrawl — turn any site into clean markdown or structured data: search, scrape, map, crawl and extract. [.grok-plugin, MCP]
+- mongodb (https://github.com/mongodb/agent-skills/tree/HEAD/plugins/mongodb) by MongoDB — connect any self-managed MongoDB deployment through its own MCP server using your connection string. [.grok-plugin, .cursor-plugin, .claude-plugin, .codex-plugin, MCP]
+- mongodb-atlas (https://github.com/mongodb/agent-skills/tree/HEAD/plugins/mongodb-atlas) by MongoDB — the managed Atlas half: sign in to explore data and manage clusters, projects, users and network access. [.grok-plugin, .cursor-plugin, .claude-plugin, .codex-plugin, MCP]
+- neon (https://github.com/xai-org/plugin-marketplace/tree/HEAD/external_plugins/neon) by Neon — Neon Serverless Postgres: manage projects and databases, pick a connection method, branch for migration testing. [.grok-plugin, other formats not established]
+- netlify (https://github.com/netlify/context-and-tools) by Netlify — serverless and edge functions, Blobs storage, managed Postgres, forms, caching and the Netlify CLI. [.grok-plugin, .cursor-plugin, .claude-plugin, open plugin.json, MCP]
+- pstack (https://github.com/cursor/plugins/tree/HEAD/pstack) by Cursor — agent playbooks for investigation, design, review, verification and parallel subagent work. [.cursor-plugin]
+- railway (https://github.com/railwayapp/railway-skills/tree/HEAD/plugins/railway) by Railway — deploy services, read build logs and manage environment variables. [.grok-plugin, .cursor-plugin, .claude-plugin, .codex-plugin, MCP]
+- sentry (https://github.com/getsentry/plugin-grok) by Sentry — read error reports, analyze stack traces and search issues by fingerprint from the agent. [.grok-plugin, MCP]
+- stripe (https://github.com/stripe/ai/tree/HEAD/providers/grok/plugin) by Stripe — payments, subscriptions and billing objects from the agent, test mode included. [.grok-plugin, MCP]
+- superpowers (https://github.com/obra/superpowers) by obra — the largest general skill collection shipped in the marketplace; planning, debugging and writing workflows. [.cursor-plugin, .claude-plugin, .codex-plugin]
+- tavily [archived] (https://github.com/tavily-ai/tavily-grok-plugin) by Tavily — web search, content extraction, crawling and deep research over a hosted MCP server with OAuth. Archived upstream (last push 2026-11-10) and read-only. [.grok-plugin, MCP]
+- tinyfish (https://github.com/tinyfish-io/tinyfish-web-agent-integrations/tree/HEAD/grok) by TinyFish — goal-driven browser automation on live sites, including authenticated ones, via saved browser profiles. [.grok-plugin, MCP]
+- vercel (https://github.com/vercel/vercel-plugin) by Vercel — manage deployments, check build status, read logs, configure domains. [.cursor-plugin, .claude-plugin, MCP]
+- wix (https://github.com/wix/skills) by Wix — build, manage and deploy Wix sites and apps: eCommerce, CMS and dashboard extensions. [.cursor-plugin, .claude-plugin, .codex-plugin, plugin.json, MCP]
+- xai-org/plugin-marketplace (https://github.com/xai-org/plugin-marketplace) by xAI — the official marketplace itself: the vendor set above plus the `.grok-plugin` manifest format they all use. [.grok-plugin, other formats not established]
+
+## Grok Bot skills (11)
+- botskills (https://github.com/PramodDutta/botskills) by PramodDutta — paste-ready `BOT.md` setups for Grok Bot and Rakazo; every listing declares the one irreversible action it never takes without you. [skills only]
+- botteams (https://github.com/ellelion/botteams) by ellelion — fifteen company teams as single markdown files: one installer prompt creates the named Bots, the group chat and the routines. [skills only]
+- grok-bot-profiles (https://github.com/HAEGONG/grok-bot-profiles) by HAEGONG — spec writer, bug reproducer, PR producer and PR verifier as separate Bots, each with an explicit point where its authority ends. [No manifest]
+- grok-bot-skill (https://github.com/adamanz/grok-bot-skill) by adamanz — list, message and create Grok Bots from the terminal using the local desktop session, no token copying. [.claude-plugin]
+- grok-bot-templates (https://github.com/cobusgreyling/grok-bot-templates) by cobusgreyling — scored operating contracts (job, never-list, L1 default, CI). Paste START.md, tap a team. [skills only]
+- grokbot-for-gtm (https://github.com/bcharleson/grokbot-for-gtm) by bcharleson — numbered outbound motion for a Bot: intake, sending infrastructure, list build, email, LinkedIn, reply handling, daily ops. [skills only]
+- grokbot-imessage-skill (https://github.com/jeffhuber/grokbot-imessage-skill) by jeffhuber — read, triage, search and send iMessages on macOS via a local, privacy-first launchd helper (no cloud sync). [skills only]
+- grokmd (https://github.com/ljmccolm/grokmd) by Aiworkflow360 — twenty `GROK.md` character files written from primary sources, plus the spec and review checklist for writing your own. [No manifest]
+- HyperGrok (https://github.com/galleonlabs/hypergrok-trading-desk) by galleonlabs — seven-agent Hyperliquid trading desk for Grok Bot: research, size, execute, review. [.grok-plugin, .cursor-plugin, .claude-plugin, open plugin.json]
+- overnight (https://github.com/Archive228/overnight) by Archive228 — six-bot crew for sourced short-form video, with one role per boundary and a human gate before anything publishes. [No manifest]
+- thin-grok-bot-deep-work-on-cli (https://github.com/Luca-Blight/thin-grok-bot-deep-work-on-cli) by Luca-Blight — keeps the Bot mesh for routing and hands long builds to Cursor CLI, Cursor cloud agents or the grok CLI. [.cursor-plugin, open plugin.json]
+
+## Self-hosted Grok Bot alternatives, runtimes and bridges (15)
+- foreman (https://github.com/Archive228/foreman) by Archive228 — declares a Bot crew in git, reconciles it against the account, and reports where work stopped, repeated or waited on you. [.grok-plugin]
+- grok-bot-cli (https://github.com/ScriptedAlchemy/grok-bot-cli) by ScriptedAlchemy — `gbot`: create, update, message and inspect Bots, groups and threads from the terminal on the macOS app's own session. [.cursor-plugin, .claude-plugin, open plugin.json, MCP]
+- grok-bot-discord (https://github.com/davefmurray/grok-bot-discord) by davefmurray — Discord Gateway bridge so a Bot shows online and wakes on `@mention`, with fail-closed guild, channel and author allowlists. [No manifest]
+- grok-bot-flake (https://github.com/jordangarrison/grok-bot-flake) by jordangarrison — Nix flake that repackages the official Linux `.deb` (no source build). [No manifest]
+- grok-bot-setup (https://github.com/BlockedPath/grok-bot-setup) by BlockedPath — adapters CLI and custom model-provider bridges (DeepSeek, Claude, Grok, OpenAI). [No manifest]
+- grok-bot-usage (https://github.com/Kargatharaakash/grok-bot-usage) by Kargatharaakash — `gbu`: weekly usage and on-demand spend for several Cursor accounts in one terminal, zero dependencies. [No manifest]
+- grok-codex-router (https://github.com/IgorWarzocha/grok-codex-router) by IgorWarzocha — routes Bot inference to a ChatGPT Codex subscription by patching the VM; the author warns it can break installs or get an account restricted. [skills only]
+- grokbot-shim (https://github.com/codeaashu/grokbot-shim) by codeaashu — runs the installed Grok Bot app against a local host runtime, a local Chrome/XFCE desktop and Codex or OpenAI-compatible models. [No manifest]
+- guaca (https://github.com/madebywelch/guaca) by madebywelch — local desktop app where a crew of agents message each other in their own worktrees; everything runs on your machine. [skills only]
+- omarchy-grok-bot (https://github.com/glorics/omarchy-grok-bot) by glorics — Omarchy bar widget that launches and focuses the Grok Bot Linux client and fetches newer AppImages. [No manifest]
+- open-grok-bot (https://github.com/Anil-matcha/open-grok-bot) by Anil-matcha — local-first bot workspace on FastAPI and Next.js with a deny-by-default action gateway and an audit trail. [No manifest]
+- open-grokbot (https://github.com/ishandutta2007/open-grokbot) by ishandutta2007 — self-hosted multi-agent platform with persistent sandboxes and demonstration-based learning, `docker compose up`. [No manifest]
+- OpenSuperBot (https://github.com/wolfqing/OpenSuperBot) by wolfqing — self-hosted, open-source Grok Bot alternative assembled from OpenClaw plus any model you bring; your hardware, your credentials. [No manifest]
+- sand (https://github.com/alokwhitewolf/sand) by alokwhitewolf — unofficial terminal bridge to message your Bots from the CLI, since Grok Bot doesn't ship one. [No manifest]
+- XinyunOpenBot (https://github.com/dongpen-max/XinyunOpenBot) by dongpen-max — Chinese-first desktop alternative with OpenAI-compatible relay endpoints, a cloud desktop and per-bot voices. [skills only]

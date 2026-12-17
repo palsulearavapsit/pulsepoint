@@ -101,20 +101,29 @@
             </div>
           </div>
 
-          <a
-            href="https://github.com/palsulearavapsit/pulsepoint"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 rounded-lg border border-slate-700/80 bg-slate-900/90 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-sky-500/50 hover:text-white lg:hidden"
-          >
-            <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
-            </svg>
-            GitHub
-          </a>
+          <div class="flex items-center gap-2 lg:hidden">
+            <button
+              type="button"
+              data-open-submit-modal
+              class="inline-flex items-center gap-1.5 rounded-lg border border-sky-500/40 bg-sky-500/15 px-3 py-1.5 text-xs font-medium text-sky-200 transition hover:bg-sky-500/25"
+            >
+              + Submit
+            </button>
+            <a
+              href="https://github.com/palsulearavapsit/pulsepoint"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-lg border border-slate-700/80 bg-slate-900/90 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-sky-500/50 hover:text-white"
+            >
+              <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
+              </svg>
+              GitHub
+            </a>
+          </div>
         </div>
 
-        <!-- Live Badge Pills & GitHub Link -->
+        <!-- Live Badge Pills, Submit Button & GitHub Link -->
         <div class="flex flex-wrap items-center gap-2">
           <div id="badge-entries" class="inline-flex items-center overflow-hidden rounded-md border border-slate-700/80 bg-slate-900/90 font-mono text-xs">
             <span class="bg-slate-800/90 px-2.5 py-1 text-slate-300">entries</span>
@@ -129,11 +138,21 @@
             <span class="bg-blue-600/20 px-2.5 py-1 font-medium text-blue-300" data-badge-value>—</span>
           </div>
 
+          <button
+            type="button"
+            id="open-submit-modal-btn"
+            data-open-submit-modal
+            class="ml-1 hidden items-center gap-1.5 rounded-lg border border-sky-500/40 bg-sky-500/15 px-3 py-1.5 text-xs font-medium text-sky-200 transition hover:bg-sky-500/25 lg:inline-flex"
+          >
+            <span aria-hidden="true">+</span>
+            Submit a Plugin
+          </button>
+
           <a
             href="https://github.com/palsulearavapsit/pulsepoint"
             target="_blank"
             rel="noopener noreferrer"
-            class="ml-1 hidden items-center gap-2 rounded-lg border border-slate-700/80 bg-slate-900/90 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-sky-500/50 hover:bg-slate-800 hover:text-white lg:inline-flex"
+            class="hidden items-center gap-2 rounded-lg border border-slate-700/80 bg-slate-900/90 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-sky-500/50 hover:bg-slate-800 hover:text-white lg:inline-flex"
           >
             <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
@@ -282,6 +301,94 @@
 
     <!-- ==================== TAB 2: HEALTH & SECURITY AUDIT ==================== -->
     <section id="tab-audit" class="tab-panel space-y-6">
+      <!-- Security & Drift (Before vs. After) Showcase Card -->
+      <div class="rounded-2xl border border-slate-800 bg-surface-900/90 p-5 sm:p-6">
+        <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="text-base font-semibold text-white">Security &amp; Drift (Before vs. After)</h2>
+              <span class="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-emerald-300">
+                5 findings remediated
+              </span>
+            </div>
+            <p class="mt-1 text-xs text-slate-400">
+              Real catalog drift caught by <code class="text-slate-300">entry-health-report.md</code> and resolved in <code class="text-slate-300">plugins.json</code> &amp; <code class="text-slate-300">catalog.csv</code>.
+            </p>
+          </div>
+          <span class="self-start rounded-full border border-slate-700 bg-surface-950 px-3 py-1 font-mono text-xs text-slate-300 sm:self-auto">
+            63 entries &rarr; 60 verified
+          </span>
+        </div>
+
+        <div class="mt-4 grid gap-3 lg:grid-cols-3">
+          <!-- Gone (404) -->
+          <div class="rounded-xl border border-rose-500/25 bg-rose-500/5 p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="rounded-full border border-rose-500/35 bg-rose-500/15 px-2.5 py-0.5 text-xs font-semibold text-rose-300">
+                  Gone (404) &mdash; 3 removed
+                </span>
+              </div>
+              <div class="mt-3 space-y-1.5 font-mono text-[11px] text-slate-200">
+                <div class="truncate">1nc0gn30/grok-bot-for-linux-and-android</div>
+                <div class="truncate">AgentMindCloud/grok-bot-super</div>
+                <div class="truncate">Heyvhuang/werewolf-gamemaster</div>
+              </div>
+            </div>
+            <div class="mt-3 border-t border-rose-500/15 pt-2.5 text-[11px] text-slate-400">
+              <span class="text-rose-300 font-medium">Before:</span> dead 404 links in catalog &rarr; <span class="text-emerald-300 font-medium">After:</span> pruned from registry &amp; badges
+            </div>
+          </div>
+
+          <!-- Renamed -->
+          <div class="rounded-xl border border-amber-500/25 bg-amber-500/5 p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="rounded-full border border-amber-500/35 bg-amber-500/15 px-2.5 py-0.5 text-xs font-semibold text-amber-300">
+                  Renamed &mdash; 1 updated
+                </span>
+              </div>
+              <div class="mt-3 space-y-1 font-mono text-[11px]">
+                <div class="text-slate-400 line-through">wolfqing/OpenGrokBot</div>
+                <div class="text-amber-200 font-semibold">&rarr; wolfqing/OpenSuperBot</div>
+              </div>
+              <div class="mt-2 flex flex-wrap gap-1.5 font-mono text-[10px]">
+                <span class="rounded border border-violet-500/30 bg-violet-500/10 px-2 py-0.5 text-violet-300">ID 1331719870</span>
+                <span class="rounded border border-slate-700 bg-surface-950 px-2 py-0.5 text-slate-300">first-seen 2026-08-31</span>
+              </div>
+            </div>
+            <div class="mt-3 border-t border-amber-500/15 pt-2.5 text-[11px] text-slate-400">
+              <span class="text-amber-300 font-medium">Before:</span> stale redirect slug &rarr; <span class="text-emerald-300 font-medium">After:</span> canonical slug &amp; ID preserved
+            </div>
+          </div>
+
+          <!-- Archived -->
+          <div class="rounded-xl border border-sky-500/25 bg-sky-500/5 p-4 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="rounded-full border border-sky-500/35 bg-sky-500/15 px-2.5 py-0.5 text-xs font-semibold text-sky-300">
+                  Archived &mdash; 1 flagged
+                </span>
+              </div>
+              <div class="mt-3 font-mono text-[11px] text-slate-200">
+                tavily-ai/tavily-grok-plugin
+              </div>
+              <div class="mt-2 flex flex-wrap gap-1.5 font-mono text-[10px]">
+                <span class="rounded border border-sky-500/30 bg-sky-500/10 px-2 py-0.5 text-sky-300">last push 2026-11-10</span>
+                <span class="rounded border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-amber-300">read-only</span>
+              </div>
+            </div>
+            <div class="mt-3 border-t border-sky-500/15 pt-2.5 text-[11px] text-slate-400">
+              <span class="text-sky-300 font-medium">Before:</span> unlabelled <code class="text-slate-300">archived: false</code> &rarr; <span class="text-emerald-300 font-medium">After:</span> flagged <code class="text-slate-300">archived: true</code>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-4 rounded-xl border border-violet-500/25 bg-violet-500/5 px-4 py-3 text-xs leading-relaxed text-slate-300">
+          <strong class="text-violet-200">Why immutable IDs matter:</strong> A renamed GitHub repository still returns HTTP 200 via redirect, so slug-only link checks stay green until someone claims the vacated <code class="text-slate-200">owner/repo</code> name and silently hijacks the target. <code class="text-violet-300">resolve-names.mjs</code> queries GitHub's immutable numeric repository ID (<code class="text-emerald-300">GET /repositories/{id}</code>) stored in <code class="text-slate-200">.github/data/repo-ids.json</code>, which only the original repository can answer.
+        </div>
+      </div>
+
       <div class="grid gap-6 lg:grid-cols-2">
         <!-- Link Check Breakdown -->
         <div class="rounded-2xl border border-slate-800 bg-surface-900/85 p-5 sm:p-6">
@@ -601,6 +708,85 @@
 
   </main>
 
+  <!-- ==================== SUBMIT A PLUGIN MODAL ==================== -->
+  <div id="submit-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="submit-modal-title">
+    <div id="submit-modal-panel" class="w-full max-w-2xl rounded-2xl border border-slate-700/80 bg-surface-900 shadow-2xl shadow-black/60 overflow-hidden">
+      <div class="flex items-center justify-between border-b border-slate-800 px-5 py-4">
+        <div>
+          <h2 id="submit-modal-title" class="text-base font-semibold text-white">Submit a Plugin to PulsePoint</h2>
+          <p class="mt-0.5 text-xs text-slate-400">Generates a PR-validated Markdown entry or opens a pre-filled GitHub issue.</p>
+        </div>
+        <button type="button" id="close-submit-modal-btn" class="rounded-lg border border-slate-700/80 px-2.5 py-1 text-xs text-slate-300 hover:border-slate-500 hover:text-white" aria-label="Close modal">
+          Esc / Close
+        </button>
+      </div>
+
+      <form id="submit-plugin-form" class="p-5 space-y-4 max-h-[80vh] overflow-y-auto">
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label for="submit-name" class="block text-xs font-medium text-slate-300 mb-1">Plugin Name</label>
+            <input id="submit-name" type="text" placeholder="e.g. my-grok-plugin" class="w-full rounded-xl border border-slate-700/80 bg-surface-950 px-3 py-2 text-sm text-slate-100 placeholder-slate-500 outline-none focus:border-sky-500" />
+          </div>
+          <div>
+            <label for="submit-tag" class="block text-xs font-medium text-slate-300 mb-1">Tag <span class="text-slate-500">(lowercase letters/hyphens)</span></label>
+            <input id="submit-tag" type="text" list="submit-tag-options" value="plugin" placeholder="plugin" class="w-full rounded-xl border border-slate-700/80 bg-surface-950 px-3 py-2 font-mono text-sm text-slate-100 placeholder-slate-500 outline-none focus:border-sky-500" />
+            <datalist id="submit-tag-options">
+              <option value="plugin"></option>
+              <option value="skill"></option>
+              <option value="mcp"></option>
+              <option value="tool"></option>
+              <option value="production"></option>
+              <option value="beta"></option>
+              <option value="experimental"></option>
+              <option value="guide"></option>
+            </datalist>
+          </div>
+        </div>
+
+        <div>
+          <label for="submit-url" class="block text-xs font-medium text-slate-300 mb-1">GitHub Repo URL</label>
+          <input id="submit-url" type="url" placeholder="https://github.com/owner/repo" class="w-full rounded-xl border border-slate-700/80 bg-surface-950 px-3 py-2 font-mono text-sm text-slate-100 placeholder-slate-500 outline-none focus:border-sky-500" />
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label for="submit-author" class="block text-xs font-medium text-slate-300 mb-1">Author Name</label>
+            <input id="submit-author" type="text" placeholder="e.g. your-handle" class="w-full rounded-xl border border-slate-700/80 bg-surface-950 px-3 py-2 text-sm text-slate-100 placeholder-slate-500 outline-none focus:border-sky-500" />
+          </div>
+          <div>
+            <label for="submit-author-url" class="block text-xs font-medium text-slate-300 mb-1">Author GitHub URL</label>
+            <input id="submit-author-url" type="url" placeholder="https://github.com/owner" class="w-full rounded-xl border border-slate-700/80 bg-surface-950 px-3 py-2 font-mono text-sm text-slate-100 placeholder-slate-500 outline-none focus:border-sky-500" />
+          </div>
+        </div>
+
+        <div>
+          <label for="submit-desc" class="block text-xs font-medium text-slate-300 mb-1">One-line Description</label>
+          <input id="submit-desc" type="text" placeholder="Concise description of what the plugin or MCP server does." class="w-full rounded-xl border border-slate-700/80 bg-surface-950 px-3 py-2 text-sm text-slate-100 placeholder-slate-500 outline-none focus:border-sky-500" />
+        </div>
+
+        <!-- Live Preview + pr-validate.yml Regex Status -->
+        <div class="rounded-xl border border-slate-800 bg-surface-950/90 p-3.5 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Live Entry Preview</span>
+            <span id="submit-validation-badge" class="rounded-full border border-amber-500/35 bg-amber-500/15 px-2.5 py-0.5 text-[11px] font-medium text-amber-300">
+              Fill all fields to validate
+            </span>
+          </div>
+          <pre id="submit-preview" class="overflow-x-auto font-mono text-xs text-sky-200 whitespace-pre-wrap break-all">- [Name](repo-url) by [Author](author-url) — Description **[plugin]**</pre>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-end gap-2.5 pt-2 border-t border-slate-800">
+          <button type="button" id="submit-copy-btn" class="rounded-xl border border-slate-700 bg-surface-950 px-4 py-2 text-xs font-medium text-slate-200 transition hover:border-sky-500/50 hover:text-white">
+            Copy Entry Line
+          </button>
+          <a id="submit-issue-btn" href="https://github.com/palsulearavapsit/pulsepoint/issues/new" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-xl border border-sky-500/40 bg-sky-500/20 px-4 py-2 text-xs font-semibold text-sky-100 transition hover:bg-sky-500/30">
+            Open GitHub Issue ↗
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <footer class="mt-12 border-t border-slate-800/80 py-6 text-center text-xs text-slate-500">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
       <span>PulsePoint · Zero-build static dashboard reading live repository artifacts.</span>
@@ -615,6 +801,7 @@
       const state = {
         pluginsData: null,
         entries: [],
+        renderedEntries: [],
         viewMode: 'cards',
         filter: 'all',
         section: 'all',
@@ -624,6 +811,42 @@
         pluginsRawText: '',
         repoIds: {},
       };
+
+      async function copyToClipboard(text) {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          try {
+            await navigator.clipboard.writeText(text);
+            return true;
+          } catch {
+            // Fall through to execCommand fallback
+          }
+        }
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          return ok;
+        } catch {
+          return false;
+        }
+      }
+
+      function flashButtonLabel(btn, successText) {
+        if (!btn) return;
+        const orig = btn.dataset.origLabel || btn.textContent;
+        btn.dataset.origLabel = orig;
+        btn.textContent = successText;
+        clearTimeout(btn._copyTimer);
+        btn._copyTimer = setTimeout(() => {
+          btn.textContent = orig;
+        }, 1500);
+      }
 
       const warnings = [];
 
@@ -783,6 +1006,7 @@
         }
 
         const list = getFilteredEntries();
+        state.renderedEntries = list;
         const isFiltered = state.filter !== 'all' || state.section !== 'all' || state.search.trim() !== '';
         countEl.textContent = `Showing ${list.length} of ${state.entries.length} entries`;
         resetBtn?.classList.toggle('hidden', !isFiltered);
@@ -796,7 +1020,7 @@
         }
 
         if (state.viewMode === 'table') {
-          const rows = list.map((e) => {
+          const rows = list.map((e, idx) => {
             const ships = (e.ships || []).map(manifestBadgeHtml).join(' ');
             const mcpBadge = e.mcp_component
               ? '<span class="inline-flex items-center rounded-md border border-violet-500/35 bg-violet-500/15 px-2 py-0.5 font-mono text-[11px] text-violet-300">MCP</span>'
@@ -825,9 +1049,17 @@
                 <td class="px-4 py-3 align-top">${mcpBadge}</td>
                 <td class="px-4 py-3 align-top">${status}</td>
                 <td class="px-4 py-3 align-top text-right whitespace-nowrap">
-                  <a href="${escHtml(e.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-lg border border-slate-700 px-2.5 py-1 text-xs text-slate-300 hover:border-sky-500/50 hover:text-white">
-                    Repo ↗
-                  </a>
+                  <div class="inline-flex items-center gap-1.5">
+                    <button type="button" data-copy-action="url" data-entry-idx="${idx}" class="rounded-lg border border-slate-700 bg-surface-950 px-2 py-1 text-[11px] text-slate-300 hover:border-slate-500 hover:text-white">
+                      Copy URL
+                    </button>
+                    <button type="button" data-copy-action="prompt" data-entry-idx="${idx}" class="rounded-lg border border-sky-500/35 bg-sky-500/10 px-2 py-1 text-[11px] text-sky-200 hover:bg-sky-500/20">
+                      Copy Prompt
+                    </button>
+                    <a href="${escHtml(e.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-lg border border-slate-700 px-2 py-1 text-[11px] text-slate-300 hover:border-sky-500/50 hover:text-white">
+                      Repo ↗
+                    </a>
+                  </div>
                 </td>
               </tr>`;
           }).join('');
@@ -845,7 +1077,7 @@
                     <th class="px-4 py-3">Manifests</th>
                     <th class="px-4 py-3">MCP</th>
                     <th class="px-4 py-3">Status</th>
-                    <th class="px-4 py-3 text-right">Link</th>
+                    <th class="px-4 py-3 text-right">Actions</th>
                   </tr>
                 </thead>
                 <tbody>${rows}</tbody>
@@ -854,7 +1086,7 @@
           return;
         }
 
-        const cards = list.map((e) => {
+        const cards = list.map((e, idx) => {
           const desc = (e.description && e.description.en) || '';
           const ships = (e.ships || []).map(manifestBadgeHtml).join('');
           const starsText = e.stars != null ? Number(e.stars).toLocaleString('en-US') : '—';
@@ -892,15 +1124,23 @@
                   ${e.skills ? `<span class="inline-flex items-center rounded-md border border-slate-700 bg-surface-950 px-2 py-0.5 font-mono text-[11px] text-slate-300">${e.skills} skill${e.skills === 1 ? '' : 's'}</span>` : ''}
                 </div>
 
-                <div class="flex items-center justify-between gap-2 text-[11px] text-slate-400">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
                   <div class="flex flex-wrap items-center gap-1.5">
                     ${tagBadgeHtml(e.tag || 'entry')}
                     ${e.license ? `<span class="rounded border border-slate-800 bg-surface-950 px-2 py-0.5 font-mono text-slate-400">${escHtml(e.license)}</span>` : ''}
                     ${e.marketplace_pinned_ref ? `<span class="rounded border border-slate-800 bg-surface-950 px-2 py-0.5 font-mono text-slate-500" title="Pinned marketplace commit">pin:${escHtml(e.marketplace_pinned_ref.slice(0, 7))}</span>` : ''}
                   </div>
-                  <a href="${escHtml(e.url)}" target="_blank" rel="noopener noreferrer" class="shrink-0 font-medium text-sky-400 hover:text-sky-300">
-                    GitHub ↗
-                  </a>
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" data-copy-action="url" data-entry-idx="${idx}" class="rounded-md border border-slate-700/90 bg-surface-950 px-2 py-1 text-[11px] font-medium text-slate-300 transition hover:border-slate-500 hover:text-white">
+                      Copy URL
+                    </button>
+                    <button type="button" data-copy-action="prompt" data-entry-idx="${idx}" class="rounded-md border border-sky-500/35 bg-sky-500/10 px-2 py-1 text-[11px] font-medium text-sky-200 transition hover:bg-sky-500/20">
+                      Copy Prompt
+                    </button>
+                    <a href="${escHtml(e.url)}" target="_blank" rel="noopener noreferrer" class="ml-0.5 shrink-0 font-medium text-sky-400 hover:text-sky-300">
+                      GitHub ↗
+                    </a>
+                  </div>
                 </div>
               </div>
             </article>`;
@@ -1122,6 +1362,21 @@
         renderRepoIds(ev.target.value);
       });
 
+      /* ---------------- Delegated Registry Copy Actions ---------------- */
+      document.getElementById('registry-container')?.addEventListener('click', async (ev) => {
+        const btn = ev.target.closest('[data-copy-action]');
+        if (!btn) return;
+        const idx = Number(btn.dataset.entryIdx);
+        const entry = state.renderedEntries[idx];
+        if (!entry) return;
+        const desc = ((entry.description && entry.description.en) || '').replace(/\s+/g, ' ').trim();
+        const text = btn.dataset.copyAction === 'prompt'
+          ? `Inspect and use the "${entry.name}" plugin from ${entry.url}${desc ? ` — ${desc}` : ''}`
+          : entry.url;
+        const ok = await copyToClipboard(text);
+        flashButtonLabel(btn, ok ? 'Copied!' : 'Copy failed');
+      });
+
       /* ---------------- Copy Buttons ---------------- */
       function wireCopyButton(btnId, getText) {
         const btn = document.getElementById(btnId);
@@ -1129,19 +1384,118 @@
         btn.addEventListener('click', async () => {
           const text = getText();
           if (!text) return;
-          const orig = btn.textContent;
-          try {
-            await navigator.clipboard.writeText(text);
-            btn.textContent = 'Copied!';
-          } catch {
-            btn.textContent = 'Copy failed';
-          }
-          setTimeout(() => { btn.textContent = orig; }, 1600);
+          const ok = await copyToClipboard(text);
+          flashButtonLabel(btn, ok ? 'Copied!' : 'Copy failed');
         });
       }
 
       wireCopyButton('copy-llms-btn', () => state.llmsText);
       wireCopyButton('copy-plugins-btn', () => state.pluginsRawText);
+
+      /* ---------------- Submit a Plugin Modal ---------------- */
+      const PR_ENTRY_RE = /^- \[[^\]]+\]\([^)]+\) by \[[^\]]+\]\([^)]+\) — .+\*\*\[[a-z-]+\]\*\*$/;
+      const submitModal = document.getElementById('submit-modal');
+      const submitName = document.getElementById('submit-name');
+      const submitUrl = document.getElementById('submit-url');
+      const submitAuthor = document.getElementById('submit-author');
+      const submitAuthorUrl = document.getElementById('submit-author-url');
+      const submitDesc = document.getElementById('submit-desc');
+      const submitTag = document.getElementById('submit-tag');
+      const submitPreview = document.getElementById('submit-preview');
+      const submitValidationBadge = document.getElementById('submit-validation-badge');
+      const submitIssueBtn = document.getElementById('submit-issue-btn');
+      let authorUrlManual = false;
+
+      function buildSubmissionLine() {
+        const name = (submitName?.value || '').trim() || 'Name';
+        const url = (submitUrl?.value || '').trim() || 'repo-url';
+        const author = (submitAuthor?.value || '').trim() || 'Author';
+        const authorUrl = (submitAuthorUrl?.value || '').trim() || 'author-url';
+        const desc = (submitDesc?.value || '').trim() || 'Description';
+        const tag = (submitTag?.value || '').trim().toLowerCase() || 'plugin';
+        return `- [${name}](${url}) by [${author}](${authorUrl}) — ${desc} **[${tag}]**`;
+      }
+
+      function updateSubmitPreview() {
+        const line = buildSubmissionLine();
+        if (submitPreview) submitPreview.textContent = line;
+
+        const hasValues = [submitName, submitUrl, submitAuthor, submitAuthorUrl, submitDesc, submitTag]
+          .every((el) => (el?.value || '').trim().length > 0);
+        const valid = hasValues && PR_ENTRY_RE.test(line);
+
+        if (submitValidationBadge) {
+          submitValidationBadge.textContent = valid ? 'Valid · Matches pr-validate.yml' : 'Incomplete / invalid format';
+          submitValidationBadge.className = valid
+            ? 'rounded-full border border-emerald-500/35 bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300'
+            : 'rounded-full border border-amber-500/35 bg-amber-500/15 px-2.5 py-0.5 text-[11px] font-medium text-amber-300';
+        }
+
+        if (submitIssueBtn) {
+          const pluginTitle = (submitName?.value || '').trim() || 'new-plugin';
+          const title = encodeURIComponent(`Add plugin: ${pluginTitle}`);
+          const body = encodeURIComponent(
+            `### Suggested PulsePoint Entry\n\n\`\`\`markdown\n${line}\n\`\`\`\n\n` +
+            `- **Repository:** ${(submitUrl?.value || '').trim() || '(not provided)'}\n` +
+            `- **Tag:** ${(submitTag?.value || '').trim().toLowerCase() || 'plugin'}\n`
+          );
+          submitIssueBtn.href = `https://github.com/palsulearavapsit/pulsepoint/issues/new?title=${title}&body=${body}`;
+        }
+      }
+
+      submitUrl?.addEventListener('input', () => {
+        if (!authorUrlManual) {
+          const m = (submitUrl.value || '').trim().match(/^https?:\/\/(?:www\.)?github\.com\/([^/\s?#]+)/i);
+          if (m && submitAuthorUrl) {
+            submitAuthorUrl.value = `https://github.com/${m[1]}`;
+            if (submitAuthor && !submitAuthor.value.trim()) {
+              submitAuthor.value = m[1];
+            }
+          }
+        }
+        updateSubmitPreview();
+      });
+
+      submitAuthorUrl?.addEventListener('input', () => {
+        authorUrlManual = (submitAuthorUrl.value || '').trim().length > 0;
+        updateSubmitPreview();
+      });
+
+      for (const el of [submitName, submitAuthor, submitDesc, submitTag]) {
+        el?.addEventListener('input', updateSubmitPreview);
+      }
+
+      function openSubmitModal() {
+        if (!submitModal) return;
+        submitModal.classList.remove('hidden');
+        submitModal.classList.add('flex');
+        updateSubmitPreview();
+        submitName?.focus();
+      }
+
+      function closeSubmitModal() {
+        if (!submitModal) return;
+        submitModal.classList.add('hidden');
+        submitModal.classList.remove('flex');
+      }
+
+      for (const btn of document.querySelectorAll('[data-open-submit-modal]')) {
+        btn.addEventListener('click', openSubmitModal);
+      }
+      document.getElementById('close-submit-modal-btn')?.addEventListener('click', closeSubmitModal);
+      submitModal?.addEventListener('click', (ev) => {
+        if (ev.target === submitModal) closeSubmitModal();
+      });
+      document.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Escape' && submitModal && !submitModal.classList.contains('hidden')) {
+          closeSubmitModal();
+        }
+      });
+
+      document.getElementById('submit-copy-btn')?.addEventListener('click', async (ev) => {
+        const ok = await copyToClipboard(buildSubmissionLine());
+        flashButtonLabel(ev.currentTarget, ok ? 'Copied!' : 'Copy failed');
+      });
 
       /* ---------------- Bootstrap ---------------- */
       async function init() {
