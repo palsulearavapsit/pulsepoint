@@ -2,7 +2,7 @@
   "name": "awesome-grok-bot",
   "url": "https://github.com/palsulearavapsit/pulsepoint",
   "source": "https://raw.githubusercontent.com/palsulearavapsit/pulsepoint/main/plugins.json",
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "count": 60,
   "entries": [
     {
@@ -173,7 +173,7 @@
       "description": {
         "en": "drive and inspect a live Chrome: performance traces, network requests, source-mapped console errors."
       },
-      "stars": 63855,
+      "stars": 63911,
       "license": "BSD-3-Clause",
       "archived": false,
       "added": "2026-08-31",
@@ -186,7 +186,7 @@
       "skills": 8,
       "mcp_component": true,
       "open_agent_plugins_schema": true,
-      "marketplace_pinned_ref": "0193452ff4dbc8c8334c2d18e58bb4d3464b467f"
+      "marketplace_pinned_ref": "9d8807965bf75af31355836283684672de97c3c8"
     },
     {
       "name": "cloudflare",
@@ -198,7 +198,7 @@
       "description": {
         "en": "manage Workers, KV, R2, DNS and deployments from the agent."
       },
-      "stars": 3718,
+      "stars": 3734,
       "license": "Apache-2.0",
       "archived": false,
       "added": "2026-08-31",
@@ -245,7 +245,7 @@
       "description": {
         "en": "read designs, variables and components straight out of Figma files."
       },
-      "stars": 2641,
+      "stars": 2643,
       "license": null,
       "archived": false,
       "added": "2026-08-31",
@@ -279,7 +279,7 @@
       "skills": 12,
       "mcp_component": true,
       "open_agent_plugins_schema": false,
-      "marketplace_pinned_ref": "a6af1882b1839d57d46ef20f5d3c54a10f3ec448"
+      "marketplace_pinned_ref": "628da0cf0dafe0ea7c849c44584061e8efb1e667"
     },
     {
       "name": "GrokBotfun",
@@ -353,7 +353,7 @@
       "description": {
         "en": "connect any self-managed MongoDB deployment through its own MCP server using your connection string."
       },
-      "stars": 217,
+      "stars": 218,
       "license": "Apache-2.0",
       "archived": false,
       "added": "2026-08-31",
@@ -378,7 +378,7 @@
       "description": {
         "en": "the managed Atlas half: sign in to explore data and manage clusters, projects, users and network access."
       },
-      "stars": 217,
+      "stars": 218,
       "license": "Apache-2.0",
       "archived": false,
       "added": "2026-08-31",
@@ -403,7 +403,7 @@
       "description": {
         "en": "Neon Serverless Postgres: manage projects and databases, pick a connection method, branch for migration testing."
       },
-      "stars": 425,
+      "stars": 427,
       "license": null,
       "archived": false,
       "added": "2026-08-31",
@@ -495,7 +495,7 @@
       "description": {
         "en": "agent playbooks for investigation, design, review, verification and parallel subagent work."
       },
-      "stars": 25883,
+      "stars": 26149,
       "license": null,
       "archived": false,
       "added": "2026-08-31",
@@ -589,7 +589,7 @@
       "description": {
         "en": "payments, subscriptions and billing objects from the agent, test mode included."
       },
-      "stars": 2138,
+      "stars": 2140,
       "license": "MIT",
       "archived": false,
       "added": "2026-08-31",
@@ -599,7 +599,7 @@
       "skills": 11,
       "mcp_component": true,
       "open_agent_plugins_schema": false,
-      "marketplace_pinned_ref": "43ac9d1a33de484379ccd7fd9700fc38060667b4"
+      "marketplace_pinned_ref": "3154ef8f493aabeb51b0a056ae5b4e27fa119eff"
     },
     {
       "name": "superpowers",
@@ -611,7 +611,7 @@
       "description": {
         "en": "the largest general skill collection shipped in the marketplace; planning, debugging and writing workflows."
       },
-      "stars": 339568,
+      "stars": 340225,
       "license": "MIT",
       "archived": false,
       "added": "2026-08-31",
@@ -752,7 +752,7 @@
       "description": {
         "en": "the official marketplace itself: the vendor set above plus the `.grok-plugin` manifest format they all use."
       },
-      "stars": 425,
+      "stars": 427,
       "license": null,
       "archived": false,
       "added": "2026-08-31",
@@ -883,7 +883,7 @@
       "description": {
         "en": "scored operating contracts (job, never-list, L1 default, CI). Paste START.md, tap a team."
       },
-      "stars": 172,
+      "stars": 173,
       "license": "MIT",
       "archived": false,
       "added": "2026-08-31",
@@ -969,7 +969,7 @@
       "description": {
         "en": "seven-agent Hyperliquid trading desk for Grok Bot: research, size, execute, review."
       },
-      "stars": 738,
+      "stars": 747,
       "license": "MIT",
       "archived": false,
       "added": "2026-08-31",
@@ -1247,7 +1247,7 @@
       "description": {
         "en": "local-first bot workspace on FastAPI and Next.js with a deny-by-default action gateway and an audit trail."
       },
-      "stars": 29,
+      "stars": 30,
       "license": null,
       "archived": false,
       "added": "2026-08-31",
@@ -1287,7 +1287,7 @@
       "description": {
         "en": "self-hosted, open-source Grok Bot alternative assembled from OpenClaw plus any model you bring; your hardware, your credentials."
       },
-      "stars": 134,
+      "stars": 135,
       "license": "MIT",
       "archived": false,
       "added": "2026-08-31",
