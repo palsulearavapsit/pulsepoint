@@ -2,7 +2,7 @@
   "name": "awesome-grok-bot",
   "url": "https://github.com/palsulearavapsit/pulsepoint",
   "source": "https://raw.githubusercontent.com/palsulearavapsit/pulsepoint/main/plugins.json",
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "count": 60,
   "entries": [
     {
@@ -93,7 +93,7 @@
       "skills": 9,
       "mcp_component": true,
       "open_agent_plugins_schema": false,
-      "marketplace_pinned_ref": "f938ce72a33d08832c8ff41804b2f56a3ecf8ae1"
+      "marketplace_pinned_ref": "5aba6e001b3707a7d381e415acee482479bce17c"
     },
     {
       "name": "base44",
@@ -173,7 +173,7 @@
       "description": {
         "en": "drive and inspect a live Chrome: performance traces, network requests, source-mapped console errors."
       },
-      "stars": 63911,
+      "stars": 63955,
       "license": "BSD-3-Clause",
       "archived": false,
       "added": "2026-08-31",
@@ -198,7 +198,7 @@
       "description": {
         "en": "manage Workers, KV, R2, DNS and deployments from the agent."
       },
-      "stars": 3734,
+      "stars": 3739,
       "license": "Apache-2.0",
       "archived": false,
       "added": "2026-08-31",
@@ -245,7 +245,7 @@
       "description": {
         "en": "read designs, variables and components straight out of Figma files."
       },
-      "stars": 2643,
+      "stars": 2645,
       "license": null,
       "archived": false,
       "added": "2026-08-31",
@@ -333,7 +333,7 @@
       "description": {
         "en": "one `http_fetch` MCP tool behind Cloudflare Access, so a Bot reaches your self-hosted APIs on a scoped token you can revoke."
       },
-      "stars": 2,
+      "stars": 3,
       "license": null,
       "archived": false,
       "added": "2026-08-31",
@@ -403,7 +403,7 @@
       "description": {
         "en": "Neon Serverless Postgres: manage projects and databases, pick a connection method, branch for migration testing."
       },
-      "stars": 427,
+      "stars": 429,
       "license": null,
       "archived": false,
       "added": "2026-08-31",
@@ -495,7 +495,7 @@
       "description": {
         "en": "agent playbooks for investigation, design, review, verification and parallel subagent work."
       },
-      "stars": 26149,
+      "stars": 26353,
       "license": null,
       "archived": false,
       "added": "2026-08-31",
@@ -589,7 +589,7 @@
       "description": {
         "en": "payments, subscriptions and billing objects from the agent, test mode included."
       },
-      "stars": 2140,
+      "stars": 2144,
       "license": "MIT",
       "archived": false,
       "added": "2026-08-31",
@@ -599,7 +599,7 @@
       "skills": 11,
       "mcp_component": true,
       "open_agent_plugins_schema": false,
-      "marketplace_pinned_ref": "3154ef8f493aabeb51b0a056ae5b4e27fa119eff"
+      "marketplace_pinned_ref": "c7a0580169add3913fded64b9aeb6c43e87ca794"
     },
     {
       "name": "superpowers",
@@ -611,7 +611,7 @@
       "description": {
         "en": "the largest general skill collection shipped in the marketplace; planning, debugging and writing workflows."
       },
-      "stars": 340225,
+      "stars": 340727,
       "license": "MIT",
       "archived": false,
       "added": "2026-08-31",
@@ -727,7 +727,7 @@
       "description": {
         "en": "build, manage and deploy Wix sites and apps: eCommerce, CMS and dashboard extensions."
       },
-      "stars": 42,
+      "stars": 43,
       "license": "MIT",
       "archived": false,
       "added": "2026-08-31",
@@ -752,7 +752,7 @@
       "description": {
         "en": "the official marketplace itself: the vendor set above plus the `.grok-plugin` manifest format they all use."
       },
-      "stars": 427,
+      "stars": 429,
       "license": null,
       "archived": false,
       "added": "2026-08-31",
@@ -883,7 +883,7 @@
       "description": {
         "en": "scored operating contracts (job, never-list, L1 default, CI). Paste START.md, tap a team."
       },
-      "stars": 173,
+      "stars": 174,
       "license": "MIT",
       "archived": false,
       "added": "2026-08-31",
@@ -969,7 +969,7 @@
       "description": {
         "en": "seven-agent Hyperliquid trading desk for Grok Bot: research, size, execute, review."
       },
-      "stars": 747,
+      "stars": 755,
       "license": "MIT",
       "archived": false,
       "added": "2026-08-31",
@@ -1059,7 +1059,7 @@
       "description": {
         "en": "`gbot`: create, update, message and inspect Bots, groups and threads from the terminal on the macOS app's own session."
       },
-      "stars": 220,
+      "stars": 222,
       "license": "MIT",
       "archived": false,
       "added": "2026-08-31",
@@ -1287,7 +1287,7 @@
       "description": {
         "en": "self-hosted, open-source Grok Bot alternative assembled from OpenClaw plus any model you bring; your hardware, your credentials."
       },
-      "stars": 135,
+      "stars": 134,
       "license": "MIT",
       "archived": false,
       "added": "2026-08-31",
