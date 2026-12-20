@@ -2,7 +2,7 @@
   "name": "awesome-grok-bot",
   "url": "https://github.com/palsulearavapsit/pulsepoint",
   "source": "https://raw.githubusercontent.com/palsulearavapsit/pulsepoint/main/plugins.json",
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "count": 60,
   "entries": [
     {
@@ -105,7 +105,7 @@
       "description": {
         "en": "build and deploy Base44 full-stack apps through the CLI and the JavaScript/TypeScript SDK."
       },
-      "stars": 100,
+      "stars": 101,
       "license": "MIT",
       "archived": false,
       "added": "2026-08-31",
@@ -129,7 +129,7 @@
       "description": {
         "en": "give the Bot a real browser, either the user's own Chrome with its logins or an isolated cloud one."
       },
-      "stars": 37,
+      "stars": 38,
       "license": null,
       "archived": false,
       "added": "2026-08-31",
@@ -173,7 +173,7 @@
       "description": {
         "en": "drive and inspect a live Chrome: performance traces, network requests, source-mapped console errors."
       },
-      "stars": 63955,
+      "stars": 63990,
       "license": "BSD-3-Clause",
       "archived": false,
       "added": "2026-08-31",
@@ -198,7 +198,7 @@
       "description": {
         "en": "manage Workers, KV, R2, DNS and deployments from the agent."
       },
-      "stars": 3739,
+      "stars": 3745,
       "license": "Apache-2.0",
       "archived": false,
       "added": "2026-08-31",
@@ -245,7 +245,7 @@
       "description": {
         "en": "read designs, variables and components straight out of Figma files."
       },
-      "stars": 2645,
+      "stars": 2648,
       "license": null,
       "archived": false,
       "added": "2026-08-31",
@@ -254,10 +254,10 @@
         ".claude-plugin",
         "open plugin.json"
       ],
-      "skills": 38,
+      "skills": 20,
       "mcp_component": true,
       "open_agent_plugins_schema": true,
-      "marketplace_pinned_ref": "32148902b8b40873145127839ed5bd8df8d48e4f"
+      "marketplace_pinned_ref": "e72fb1f3551281c6e044c1fc6fcdb7e70317ff1e"
     },
     {
       "name": "firecrawl",
@@ -353,7 +353,7 @@
       "description": {
         "en": "connect any self-managed MongoDB deployment through its own MCP server using your connection string."
       },
-      "stars": 218,
+      "stars": 220,
       "license": "Apache-2.0",
       "archived": false,
       "added": "2026-08-31",
@@ -378,7 +378,7 @@
       "description": {
         "en": "the managed Atlas half: sign in to explore data and manage clusters, projects, users and network access."
       },
-      "stars": 218,
+      "stars": 220,
       "license": "Apache-2.0",
       "archived": false,
       "added": "2026-08-31",
@@ -403,7 +403,7 @@
       "description": {
         "en": "Neon Serverless Postgres: manage projects and databases, pick a connection method, branch for migration testing."
       },
-      "stars": 429,
+      "stars": 433,
       "license": null,
       "archived": false,
       "added": "2026-08-31",
@@ -495,7 +495,7 @@
       "description": {
         "en": "agent playbooks for investigation, design, review, verification and parallel subagent work."
       },
-      "stars": 26353,
+      "stars": 26584,
       "license": null,
       "archived": false,
       "added": "2026-08-31",
@@ -531,7 +531,7 @@
       "skills": 1,
       "mcp_component": true,
       "open_agent_plugins_schema": false,
-      "marketplace_pinned_ref": "38dc49f8f6dbc5c9fe808be05f6e619001ab6dfc"
+      "marketplace_pinned_ref": "a4064f24f16d856f74d4183abacb876533776c82"
     },
     {
       "name": "recallsmith",
@@ -589,7 +589,7 @@
       "description": {
         "en": "payments, subscriptions and billing objects from the agent, test mode included."
       },
-      "stars": 2144,
+      "stars": 2148,
       "license": "MIT",
       "archived": false,
       "added": "2026-08-31",
@@ -599,7 +599,7 @@
       "skills": 11,
       "mcp_component": true,
       "open_agent_plugins_schema": false,
-      "marketplace_pinned_ref": "c7a0580169add3913fded64b9aeb6c43e87ca794"
+      "marketplace_pinned_ref": "8d96446740143586ef7f4d88e65873669764ab8b"
     },
     {
       "name": "superpowers",
@@ -611,7 +611,7 @@
       "description": {
         "en": "the largest general skill collection shipped in the marketplace; planning, debugging and writing workflows."
       },
-      "stars": 340727,
+      "stars": 341156,
       "license": "MIT",
       "archived": false,
       "added": "2026-08-31",
@@ -635,7 +635,7 @@
       "description": {
         "en": "web search, content extraction, crawling and deep research over a hosted MCP server with OAuth. Archived upstream (last push 2026-11-10) and read-only."
       },
-      "stars": 503,
+      "stars": 504,
       "license": "MIT",
       "archived": false,
       "added": "2026-12-17",
@@ -682,7 +682,7 @@
       "description": {
         "en": "goal-driven browser automation on live sites, including authenticated ones, via saved browser profiles."
       },
-      "stars": 62,
+      "stars": 64,
       "license": "MIT",
       "archived": false,
       "added": "2026-08-31",
@@ -752,7 +752,7 @@
       "description": {
         "en": "the official marketplace itself: the vendor set above plus the `.grok-plugin` manifest format they all use."
       },
-      "stars": 429,
+      "stars": 433,
       "license": null,
       "archived": false,
       "added": "2026-08-31",
@@ -841,7 +841,7 @@
       "description": {
         "en": "spec writer, bug reproducer, PR producer and PR verifier as separate Bots, each with an explicit point where its authority ends."
       },
-      "stars": 71,
+      "stars": 72,
       "license": "CC-BY-4.0",
       "archived": false,
       "added": "2026-08-31",
@@ -883,7 +883,7 @@
       "description": {
         "en": "scored operating contracts (job, never-list, L1 default, CI). Paste START.md, tap a team."
       },
-      "stars": 174,
+      "stars": 175,
       "license": "MIT",
       "archived": false,
       "added": "2026-08-31",
@@ -969,7 +969,7 @@
       "description": {
         "en": "seven-agent Hyperliquid trading desk for Grok Bot: research, size, execute, review."
       },
-      "stars": 755,
+      "stars": 761,
       "license": "MIT",
       "archived": false,
       "added": "2026-08-31",
