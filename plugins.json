@@ -2,7 +2,7 @@
   "name": "awesome-grok-bot",
   "url": "https://github.com/palsulearavapsit/pulsepoint",
   "source": "https://raw.githubusercontent.com/palsulearavapsit/pulsepoint/main/plugins.json",
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "count": 60,
   "entries": [
     {
@@ -173,7 +173,7 @@
       "description": {
         "en": "drive and inspect a live Chrome: performance traces, network requests, source-mapped console errors."
       },
-      "stars": 64033,
+      "stars": 64070,
       "license": "BSD-3-Clause",
       "archived": false,
       "added": "2026-08-31",
@@ -198,7 +198,7 @@
       "description": {
         "en": "manage Workers, KV, R2, DNS and deployments from the agent."
       },
-      "stars": 3749,
+      "stars": 3758,
       "license": "Apache-2.0",
       "archived": false,
       "added": "2026-08-31",
@@ -245,7 +245,7 @@
       "description": {
         "en": "read designs, variables and components straight out of Figma files."
       },
-      "stars": 2649,
+      "stars": 2651,
       "license": null,
       "archived": false,
       "added": "2026-08-31",
@@ -403,7 +403,7 @@
       "description": {
         "en": "Neon Serverless Postgres: manage projects and databases, pick a connection method, branch for migration testing."
       },
-      "stars": 436,
+      "stars": 437,
       "license": null,
       "archived": false,
       "added": "2026-08-31",
@@ -425,7 +425,7 @@
       "description": {
         "en": "serverless and edge functions, Blobs storage, managed Postgres, forms, caching and the Netlify CLI."
       },
-      "stars": 63,
+      "stars": 64,
       "license": "MIT",
       "archived": false,
       "added": "2026-08-31",
@@ -495,7 +495,7 @@
       "description": {
         "en": "agent playbooks for investigation, design, review, verification and parallel subagent work."
       },
-      "stars": 26886,
+      "stars": 27114,
       "license": null,
       "archived": false,
       "added": "2026-08-31",
@@ -589,7 +589,7 @@
       "description": {
         "en": "payments, subscriptions and billing objects from the agent, test mode included."
       },
-      "stars": 2152,
+      "stars": 2154,
       "license": "MIT",
       "archived": false,
       "added": "2026-08-31",
@@ -611,7 +611,7 @@
       "description": {
         "en": "the largest general skill collection shipped in the marketplace; planning, debugging and writing workflows."
       },
-      "stars": 341736,
+      "stars": 342211,
       "license": "MIT",
       "archived": false,
       "added": "2026-08-31",
@@ -752,7 +752,7 @@
       "description": {
         "en": "the official marketplace itself: the vendor set above plus the `.grok-plugin` manifest format they all use."
       },
-      "stars": 436,
+      "stars": 437,
       "license": null,
       "archived": false,
       "added": "2026-08-31",
@@ -883,7 +883,7 @@
       "description": {
         "en": "scored operating contracts (job, never-list, L1 default, CI). Paste START.md, tap a team."
       },
-      "stars": 179,
+      "stars": 180,
       "license": "MIT",
       "archived": false,
       "added": "2026-08-31",
@@ -969,7 +969,7 @@
       "description": {
         "en": "seven-agent Hyperliquid trading desk for Grok Bot: research, size, execute, review."
       },
-      "stars": 767,
+      "stars": 769,
       "license": "MIT",
       "archived": false,
       "added": "2026-08-31",
@@ -1205,7 +1205,7 @@
       "description": {
         "en": "local desktop app where a crew of agents message each other in their own worktrees; everything runs on your machine."
       },
-      "stars": 61,
+      "stars": 62,
       "license": "AGPL-3.0",
       "archived": false,
       "added": "2026-08-31",
@@ -1247,7 +1247,7 @@
       "description": {
         "en": "local-first bot workspace on FastAPI and Next.js with a deny-by-default action gateway and an audit trail."
       },
-      "stars": 30,
+      "stars": 31,
       "license": null,
       "archived": false,
       "added": "2026-08-31",
@@ -1267,7 +1267,7 @@
       "description": {
         "en": "self-hosted multi-agent platform with persistent sandboxes and demonstration-based learning, `docker compose up`."
       },
-      "stars": 19,
+      "stars": 20,
       "license": "MIT",
       "archived": false,
       "added": "2026-08-31",
@@ -1287,7 +1287,7 @@
       "description": {
         "en": "self-hosted, open-source Grok Bot alternative assembled from OpenClaw plus any model you bring; your hardware, your credentials."
       },
-      "stars": 134,
+      "stars": 136,
       "license": "MIT",
       "archived": false,
       "added": "2026-08-31",
