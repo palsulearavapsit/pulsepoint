@@ -2,7 +2,7 @@
   "name": "awesome-grok-bot",
   "url": "https://github.com/palsulearavapsit/pulsepoint",
   "source": "https://raw.githubusercontent.com/palsulearavapsit/pulsepoint/main/plugins.json",
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "count": 60,
   "entries": [
     {
@@ -173,7 +173,7 @@
       "description": {
         "en": "drive and inspect a live Chrome: performance traces, network requests, source-mapped console errors."
       },
-      "stars": 64520,
+      "stars": 64701,
       "license": "BSD-3-Clause",
       "archived": false,
       "added": "2026-08-31",
@@ -198,7 +198,7 @@
       "description": {
         "en": "manage Workers, KV, R2, DNS and deployments from the agent."
       },
-      "stars": 3774,
+      "stars": 3783,
       "license": "Apache-2.0",
       "archived": false,
       "added": "2026-08-31",
@@ -245,7 +245,7 @@
       "description": {
         "en": "read designs, variables and components straight out of Figma files."
       },
-      "stars": 2657,
+      "stars": 2662,
       "license": null,
       "archived": false,
       "added": "2026-08-31",
@@ -403,7 +403,7 @@
       "description": {
         "en": "Neon Serverless Postgres: manage projects and databases, pick a connection method, branch for migration testing."
       },
-      "stars": 446,
+      "stars": 448,
       "license": null,
       "archived": false,
       "added": "2026-08-31",
@@ -495,7 +495,7 @@
       "description": {
         "en": "agent playbooks for investigation, design, review, verification and parallel subagent work."
       },
-      "stars": 27548,
+      "stars": 27717,
       "license": null,
       "archived": false,
       "added": "2026-08-31",
@@ -518,7 +518,7 @@
       "description": {
         "en": "deploy services, read build logs and manage environment variables."
       },
-      "stars": 348,
+      "stars": 349,
       "license": "MIT",
       "archived": false,
       "added": "2026-08-31",
@@ -589,7 +589,7 @@
       "description": {
         "en": "payments, subscriptions and billing objects from the agent, test mode included."
       },
-      "stars": 2162,
+      "stars": 2166,
       "license": "MIT",
       "archived": false,
       "added": "2026-08-31",
@@ -599,7 +599,7 @@
       "skills": 11,
       "mcp_component": true,
       "open_agent_plugins_schema": false,
-      "marketplace_pinned_ref": "a5ce32a26dfa46cc41835fb33dbbf0b1d7443618"
+      "marketplace_pinned_ref": "e6d591ccdc74f8a303709bbec7484fb43a3b4d7d"
     },
     {
       "name": "superpowers",
@@ -611,7 +611,7 @@
       "description": {
         "en": "the largest general skill collection shipped in the marketplace; planning, debugging and writing workflows."
       },
-      "stars": 343201,
+      "stars": 343596,
       "license": "MIT",
       "archived": false,
       "added": "2026-08-31",
@@ -704,7 +704,7 @@
       "description": {
         "en": "manage deployments, check build status, read logs, configure domains."
       },
-      "stars": 377,
+      "stars": 378,
       "license": "NOASSERTION",
       "archived": false,
       "added": "2026-08-31",
@@ -737,10 +737,10 @@
         ".codex-plugin",
         "plugin.json"
       ],
-      "skills": 44,
+      "skills": 48,
       "mcp_component": true,
       "open_agent_plugins_schema": false,
-      "marketplace_pinned_ref": "c53e4d488c5d038d7987a20bbc7d2a7da40652a5"
+      "marketplace_pinned_ref": "6c721786bfed05728d8a3eb487b9d35cea7de119"
     },
     {
       "name": "xai-org/plugin-marketplace",
@@ -752,7 +752,7 @@
       "description": {
         "en": "the official marketplace itself: the vendor set above plus the `.grok-plugin` manifest format they all use."
       },
-      "stars": 446,
+      "stars": 448,
       "license": null,
       "archived": false,
       "added": "2026-08-31",
@@ -883,7 +883,7 @@
       "description": {
         "en": "scored operating contracts (job, never-list, L1 default, CI). Paste START.md, tap a team."
       },
-      "stars": 184,
+      "stars": 185,
       "license": "MIT",
       "archived": false,
       "added": "2026-08-31",
@@ -969,7 +969,7 @@
       "description": {
         "en": "seven-agent Hyperliquid trading desk for Grok Bot: research, size, execute, review."
       },
-      "stars": 778,
+      "stars": 779,
       "license": "MIT",
       "archived": false,
       "added": "2026-08-31",
